@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://i.ytimg.com; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111419">
@@ -108,78 +108,70 @@
     <section class="shell content-section" id="journey"><p class="eyebrow">Experience across industries</p><h2>Professional journey</h2><div class="online-grid"><article class="online-card"><p class="tag">Unity Developer</p><h3>XR Horizon</h3><p>EXARMS · Fruit Blade VR · Oppam Kalamassery · KRISE / KIIFB</p></article><article class="online-card"><p class="tag">Unity / XR Developer</p><h3>Independent development · 2025</h3><p>Freelance development and XR prototyping</p></article><article class="online-card"><p class="tag">Senior Engineer, Software Systems</p><h3>Travancore Analytics · 2023–2024</h3><p>Ulysses · Virtual Forklift · Virtual Forklift Live · Wolter Warehouse · Medical VR</p></article><article class="online-card"><p class="tag">Unity Developer, AR/VR</p><h3>Vidwath Innovative Solutions · 2022–2023</h3><p>3Vima VR Classroom</p></article><article class="online-card"><p class="tag">Associate Technical Artist</p><h3>Agni Interactive · 2021–2022</h3><p>FarmVille 2 · GSN Slots</p></article><article class="online-card"><p class="tag">Earlier experience</p><h3>Safecare Technology</h3><p>Java application development</p></article><article class="online-card"><p class="tag">Earlier experience</p><h3>Thivra Info Solutions</h3><p>Kidz Hub · Unity educational games</p></article><article class="online-card"><p class="tag">Earlier experience</p><h3>Palmjazz</h3><p>Software delivery</p></article></div><p><a href="#career-projects">Explore earlier projects</a> · <a href="cv.html">Full résumé</a></p></section>
     <section class="shell content-section" id="projects" aria-labelledby="project-title">
       <div class="section-title">
-        <h2 id="project-title">Projects</h2>
+        <h2 id="project-title">Featured projects</h2>
         <div class="filters" role="group" aria-label="Filter projects" hidden>
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="medical" aria-pressed="false">Medical XR</button>
-          <button type="button" data-filter="training" aria-pressed="false">Training</button>
           <button type="button" data-filter="games" aria-pressed="false">Games</button>
           <button type="button" data-filter="education" aria-pressed="false">Education</button>
           <button type="button" data-filter="other" aria-pressed="false">Other XR</button>
         </div>
         <p class="sr-only" role="status" id="filter-status"></p>
       </div>
-      <div class="project-grid">
+      <div class="project-grid featured-work">
         <article class="project medical feature" id="exarms" data-category="medical">
           <div class="project-copy">
             <img class="project-icon" src="assets/medical.svg" width="40" height="40" alt="" loading="lazy">
-<p class="tag">Medical XR · XR Horizon team contribution</p>
+<p class="tag">Flagship project · Medical XR · XR Horizon team contribution</p>
             <h3>EXARMS</h3>
-            <p>A mixed reality platform that displays live laparoscopic video and can bring CT or MRI images into the headset view.</p>
+            <p>A mixed reality surgical visualization platform that displays live laparoscopic video and supports CT and MRI visualization. My Unity and XR contributions include interactive medical models, spatial interaction and real-time rendering optimization for standalone XR hardware.</p>
             <div class="project-links"><a href="https://xrhorizon.in/exarms/">Product overview</a><a href="#demos">Public demo</a></div>
           </div>
           <div class="feature-media" aria-hidden="true"></div>
         </article>
-        <article class="project games" id="fruit-blade" data-category="games">
+        <article class="project games priority-work" id="farmville-2" data-category="games">
+          <img class="project-icon" src="assets/games.svg" width="40" height="40" alt="" loading="lazy">
+          <p class="tag">Featured work · Agni Interactive · Technical art</p>
+          <h3>FarmVille 2</h3>
+          <p>Contributed to asset optimization and game production support as an Associate Technical Artist at Agni Interactive.</p>
+          <div class="project-links"><a href="cv.html#experience">Professional experience</a></div>
+        </article>
+        <article class="project games priority-work" id="gsn-slots" data-category="games">
+          <img class="project-icon" src="assets/games.svg" width="40" height="40" alt="" loading="lazy">
+          <p class="tag">Featured work · Agni Interactive · Technical art</p>
+          <h3>GSN Slots</h3>
+          <p>Contributed to technical art and game production support as part of the Agni Interactive team.</p>
+          <div class="project-links"><a href="cv.html#experience">Professional experience</a></div>
+        </article>
+      </div>
+      <div class="studio" id="studio" data-studio>
+        <h3>Additional LinkedIn project highlights</h3>
+        <div class="project-grid">
+          <article class="project games" id="fruit-blade" data-category="games">
           <img class="project-icon" src="assets/games.svg" width="40" height="40" alt="" loading="lazy">
 <p class="tag">Games · XR Horizon team contribution</p>
           <h3>Fruit Blade VR</h3>
           <p>A fruit-slicing arcade game for Meta Quest, published by ExarPlay.</p>
           <div class="project-links"><a href="https://www.meta.com/en-gb/experiences/fruit-blade-vr/24681582738162961/">Meta Horizon Store</a></div>
         </article>
-        <article class="project games" id="oppam" data-category="games education">
+          <article class="project games" id="oppam" data-category="games education">
           <img class="project-icon" src="assets/games.svg" width="40" height="40" alt="" loading="lazy">
 <p class="tag">Games · XR Horizon team contribution</p>
           <h3>Oppam Kalamassery</h3>
           <p>A construction game where players explore local infrastructure projects and build them through guided missions.</p>
           <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.XRHorizon.Oppam">Google Play</a></div>
         </article>
-        <article class="project other" id="kiifb" data-category="other">
+          <article class="project other" id="kiifb" data-category="other">
           <img class="project-icon" src="assets/other.svg" width="40" height="40" alt="" loading="lazy">
 <p class="tag">Immersive XR · XR Horizon team contribution</p>
           <h3>KRISE / KIIFB VR</h3>
           <p>XR work related to projects funded by the Kerala Infrastructure Investment Fund Board. The studio case study shows an interactive 3D map for exploring projects by district and constituency.</p>
           <div class="project-links"><a href="https://xrhorizon.in/projects/metaverse-of-kiifb-funded-projects/">Studio case study</a></div>
         </article>
-      </div>
-      <div class="studio" id="studio" data-studio>
-        <h3>From the XR Horizon studio</h3>
-        <div class="project-grid">
-          <article class="project training" id="exarts" data-category="training">
-            <img class="project-icon" src="assets/training.svg" width="40" height="40" alt="" loading="lazy">
-<p class="tag">Training · Studio showcase</p>
-            <h4>ExarTS</h4>
-            <p>An offshore oil rig simulation for practicing roustabout tasks and safety procedures in VR.</p>
-            <div class="project-links"><a href="https://xrhorizon.in/exarts/">Training platform</a></div>
-          </article>
-          <article class="project education" id="exared" data-category="education">
-            <img class="project-icon" src="assets/education.svg" width="40" height="40" alt="" loading="lazy">
-<p class="tag">Education · Studio showcase</p>
-            <h4>ExarED</h4>
-            <p>Immersive lessons for schools and colleges, from exploring Egypt’s pyramids to taking virtual tours of Kerala’s dams.</p>
-            <div class="project-links"><a href="https://xrhorizon.in/exared/">Learning platform</a><a href="https://xrhorizon.in/how-vr-makes-learning-more-interactive-and-engaging/">Classroom examples</a></div>
-          </article>
-          <article class="project games" id="exarplay" data-category="games">
-            <img class="project-icon" src="assets/games.svg" width="40" height="40" alt="" loading="lazy">
-<p class="tag">Games · Studio showcase</p>
-            <h4>ExarPlay</h4>
-            <p>The studio’s publicly released Quest games include BowlRush, Red Tunnel, and Skybound Legacy.</p>
-            <div class="project-links"><a href="https://xrhorizon.in/exarplay/">Game catalog</a></div>
-          </article>
         </div>
       </div>
     </section>
-    <section class="shell content-section" id="career-projects"><h2>Selected projects from previous roles</h2><div class="online-grid"><article class="online-card"><p class="tag">Thivra Info Solutions · Educational games</p><h3>Kidz Hub</h3><p>Early-learning application covering letters, numbers, colours and shapes.</p><a href="https://baluwyne.wordpress.com/2017/08/27/kidz-hub-all-in-one-preschool-app-for-kids-google-play-top-paid-learning-app/">Personal project article</a></article><article class="online-card"><p class="tag">Agni Interactive · Technical art</p><h3>FarmVille 2</h3><p>Asset optimization and game production support.</p></article><article class="online-card"><p class="tag">Agni Interactive · Technical art</p><h3>GSN Slots</h3><p>Technical art and game production support.</p></article><article class="online-card"><p class="tag">Vidwath Innovative Solutions</p><h3>3Vima VR Classroom</h3><p>Teacher–student interactions and multiplayer VR classroom features.</p></article><article class="online-card"><p class="tag">Travancore Analytics</p><h3>Ulysses</h3><p>Interactive VR rehabilitation scenarios.</p></article><article class="online-card"><p class="tag">Travancore Analytics</p><h3>Virtual Forklift &amp; Virtual Forklift Live</h3><p>Multiplayer features for industrial VR training.</p></article><article class="online-card"><p class="tag">Travancore Analytics</p><h3>Wolter Warehouse</h3><p>Warehouse simulation project; individual contribution details not published.</p></article><article class="online-card"><p class="tag">Travancore Analytics</p><h3>Medical VR</h3><p>Healthcare VR project; further details not published.</p></article></div><p><a href="cv.html">Full career history and technical skills</a></p></section>
+    <section class="shell content-section" id="career-projects"><h2>Earlier career experience</h2><details class="work-details"><summary>View other previous work</summary><div class="online-grid"><article class="online-card"><p class="tag">Thivra Info Solutions · Educational games</p><h3>Kidz Hub</h3><p>Early-learning application covering letters, numbers, colours and shapes.</p><a href="https://baluwyne.wordpress.com/2017/08/27/kidz-hub-all-in-one-preschool-app-for-kids-google-play-top-paid-learning-app/">Personal project article</a></article><article class="online-card"><p class="tag">Vidwath Innovative Solutions</p><h3>3Vima VR Classroom</h3><p>Teacher–student interactions and multiplayer VR classroom features.</p></article><article class="online-card"><p class="tag">Travancore Analytics</p><h3>Ulysses</h3><p>Interactive VR rehabilitation scenarios.</p></article><article class="online-card"><p class="tag">Travancore Analytics</p><h3>Virtual Forklift &amp; Virtual Forklift Live</h3><p>Multiplayer features for industrial VR training.</p></article><article class="online-card"><p class="tag">Travancore Analytics</p><h3>Wolter Warehouse</h3><p>Warehouse simulation project; individual contribution details not published.</p></article><article class="online-card"><p class="tag">Travancore Analytics</p><h3>Medical VR</h3><p>Healthcare VR project; further details not published.</p></article></div><p><a href="cv.html">Full career history and technical skills</a></p></details></section>
     <section class="shell content-section" id="events"><h2>Events &amp; exhibitions</h2><p>Professional representation and product showcases with XR Horizon / EXARMS.</p><div class="online-grid"><article class="online-card"><img class="project-icon" src="assets/medical.svg" width="40" height="40" alt=""><h3>Legends Go Live · Kochi</h3></article><article class="online-card"><img class="project-icon" src="assets/medical.svg" width="40" height="40" alt=""><h3>HOSPEX · Kochi</h3></article><article class="online-card"><img class="project-icon" src="assets/medical.svg" width="40" height="40" alt=""><h3>MEDICCON · Coimbatore</h3></article><article class="online-card"><img class="project-icon" src="assets/medical.svg" width="40" height="40" alt=""><h3>MEDICALL · Mumbai</h3></article><article class="online-card"><img class="project-icon" src="assets/medical.svg" width="40" height="40" alt=""><h3>E-Summit 2026 · IIT Bombay</h3></article></div></section>
     <section class="shell content-section" id="products" aria-labelledby="product-showcase"><h2 id="product-showcase">Products and tools</h2><div class="online-grid">
         <article class="online-card"><h3>XR Device Manager</h3><p>Manage Android and Meta Quest devices on Windows.</p><a href="https://github.com/BalamuraleekrishnaCM/xr-device-manager">View on GitHub</a></article>
@@ -192,16 +184,28 @@
       <div class="section-title"><h2 id="demo-title">Videos &amp; demos</h2></div>
       <div class="demo-grid">
         <article class="demo">
-          <p class="tag">XR Horizon · YouTube</p>
-          <h3>EXARMS product demo</h3>
-          <p>See how the studio presents live laparoscopic imaging in mixed reality.</p>
-          <a href="https://www.youtube.com/watch?v=bjL8z-YUFzo">Watch on YouTube</a>
+          <a class="video-preview" href="https://www.youtube.com/watch?v=bjL8z-YUFzo" aria-label="Watch EXARMS product demo on YouTube">
+            <img src="https://i.ytimg.com/vi/bjL8z-YUFzo/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+            <span class="play-mark" aria-hidden="true">&#9654;</span>
+          </a>
+          <div class="demo-body">
+            <p class="tag">XR Horizon · Flagship project</p>
+            <h3>EXARMS product demo</h3>
+            <p>See how the studio presents live laparoscopic imaging in mixed reality.</p>
+            <a href="https://www.youtube.com/watch?v=bjL8z-YUFzo">Watch on YouTube</a>
+          </div>
         </article>
         <article class="demo">
-          <p class="tag">ExarPlay · YouTube</p>
-          <h3>ExarPlay game trailers</h3>
-          <p>Watch gameplay from the studio’s VR game catalog.</p>
-          <a href="https://www.youtube.com/playlist?list=PLCk1N2A2EkJOg_DiT2i23jkX9NZEK5b98">View playlist</a>
+          <a class="video-preview" href="https://www.youtube.com/watch?v=izq3KflpO1A" aria-label="Watch Fruit Blade VR gameplay trailer on YouTube">
+            <img src="https://i.ytimg.com/vi/izq3KflpO1A/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+            <span class="play-mark" aria-hidden="true">&#9654;</span>
+          </a>
+          <div class="demo-body">
+            <p class="tag">ExarPlay · YouTube</p>
+            <h3>Fruit Blade VR gameplay trailer</h3>
+            <p>See gameplay from the Meta Quest fruit-slicing project.</p>
+            <a href="https://www.youtube.com/watch?v=izq3KflpO1A">Watch on YouTube</a>
+          </div>
         </article>
       </div>
     </section>
