@@ -140,3 +140,43 @@ h2 { font-size: clamp(2.15rem, 4.65vw, 4.25rem); }
 .hero-illustration{width:100%;height:auto;display:block;align-self:center}.hero-art{align-items:center;grid-template-rows:1fr auto}.project-icon{display:block;width:40px;height:40px;padding:7px;background:#14233e;border-radius:12px;margin-bottom:1rem}.feature-media{background:#14233e url('assets/xr-headset.svg') center/contain no-repeat;min-height:15rem}
 
 .social-bar{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.5rem}.social-bar a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--green)}.social-bar a:hover{border-color:var(--green);background:var(--bg)}.online-card a.social-link{display:flex;align-items:center;gap:.75rem;min-height:44px}.social-link svg,.social-bar svg{flex:none}
+
+/* Responsive hero: keep the long personal name legible at every width. */
+.hero {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  padding-block: clamp(2.75rem, 5.5vw, 5.5rem);
+}
+.hero-copy, .hero-art { min-width: 0; }
+.hero-copy { container-type: inline-size; }
+.hero h1 {
+  font-size: clamp(1.5rem, 3.3vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  overflow-wrap: normal;
+  word-break: normal;
+  margin-block: .8rem 1rem;
+}
+@supports (font-size: 1cqi) {
+  .hero h1 { font-size: min(4.25rem, 8.15cqi); }
+}
+.hero-art {
+  min-height: 0;
+  grid-template-rows: auto auto;
+  align-self: center;
+}
+.hero-illustration { width: 100%; height: auto; }
+.about > div:first-child { min-width: 0; container-type: inline-size; }
+.public-profile header { container-type: inline-size; }
+@supports (font-size: 1cqi) {
+  .about h2 { font-size: min(3.5rem, 8.15cqi); overflow-wrap: normal; }
+  .public-profile h1 { font-size: min(4rem, 8.15cqi); overflow-wrap: normal; }
+}
+@media (max-width: 52rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-art { width: 100%; max-width: 36rem; justify-self: start; }
+  .hero h1 { font-size: clamp(1.5rem, 6.5vw, 4rem); }
+  @supports (font-size: 1cqi) {
+    .hero h1 { font-size: min(4.25rem, 8.15cqi); }
+  }
+}
