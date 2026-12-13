@@ -199,3 +199,6 @@ h2 { font-size: clamp(2.15rem, 4.65vw, 4.25rem); }
 .demo-body { padding: 1.15rem 1.25rem 0; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
 .demo-body h3 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
 .demo-body > a { margin-top: auto; padding-top: .9rem; }
+
+.featured-work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 36rem) { .featured-work { grid-template-columns: minmax(0, 1fr); } }
