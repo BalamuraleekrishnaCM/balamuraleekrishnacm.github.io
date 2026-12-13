@@ -202,3 +202,6 @@ h2 { font-size: clamp(2.15rem, 4.65vw, 4.25rem); }
 
 .featured-work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 36rem) { .featured-work { grid-template-columns: minmax(0, 1fr); } }
+
+/* Native external project videos use the same responsive preview proportions. */
+.demo video.video-preview { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #14233e; }
