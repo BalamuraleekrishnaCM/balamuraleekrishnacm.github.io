@@ -194,7 +194,7 @@ p + p { margin-top: .65rem; }
 /* Clear navigation and contact affordances. */
 .footer-links { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
 #about .actions { margin-top:1.15rem; }
-@media (max-width:35rem) { .footer-links { width:100%; } .footer-links a { padding-block:.3rem; } }
+@media (max-width:35rem) { .footer-links { width:100%; } }
 
 /* Portfolio visual refinement: a compact, image-led and accessible introduction. */
 .hero { padding-block: clamp(2.5rem,5.5vw,5.25rem); gap:clamp(1.75rem,4vw,4rem); }
@@ -237,7 +237,8 @@ p + p { margin-top: .65rem; }
  .social-bar { margin-top:.85rem; }
  .topbar-inner { gap:.3rem .7rem; padding-block:.55rem; min-height:0; }
  .topbar nav { gap:.3rem .95rem; }
- .topbar nav a { padding-block:.35rem; }
+ .topbar nav a, .footer-links a { display:inline-flex; align-items:center; min-height:2.75rem; }
+ .filters button { min-height:2.75rem; }
 }
 @media (max-width:35rem) {
  .shell { width:calc(100% - 2rem); }

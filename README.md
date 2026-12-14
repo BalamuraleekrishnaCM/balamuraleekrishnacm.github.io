@@ -19,7 +19,7 @@ This repository contains the source of my personal professional website, coverin
 
 ## Independent development
 
-[Carpevion](https://github.com/Carpevion) is my independent technology brand for software, XR tools, apps, games and experiments. Explore the [public project catalogue](https://balamuraleekrishna.in/#products) or the [brand website](https://carpevion.github.io/). Employer projects are credited separately.
+[Carpevion](https://github.com/Carpevion) is my independent technology brand for software, XR tools, apps, games and experiments. Explore the [public project catalogue](https://balamuraleekrishna.in/#products) or the [brand website](https://carpevion.in/). Employer projects are credited separately.
 
 ## Website structure
 
