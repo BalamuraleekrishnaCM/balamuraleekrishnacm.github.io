@@ -174,3 +174,23 @@ p + p { margin-top: .65rem; }
  .public-profile { width: 100%; padding: 0; }
  .public-profile section { break-inside: avoid; }
 }
+
+/* Shared portfolio navigation and page hierarchy. */
+.topbar nav a[aria-current="page"] { color: var(--green); text-decoration: underline; }
+.hero-copy { container-type: normal; }
+.hero h1 { font-size: clamp(2.25rem, 4.3vw, 4.4rem); max-width: 100%; }
+.hero .profile-role { color: var(--green); font-size: clamp(1.15rem, 2vw, 1.65rem); }
+.hero-art { border-radius: var(--radius); }
+.hero-illustration { aspect-ratio: 4/3; object-fit: cover; }
+.hero-caption strong { font-size: 1.5rem; }
+.hero-caption > span:last-child { color: var(--green); font-size: 1.35rem; }
+.case-studies-intro { border-top: 0; }
+.case-studies-intro h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
+.case-studies-intro > p { max-width: 44rem; margin-top: .8rem; color: var(--muted); }
+.case-studies-intro nav ul { display: flex; flex-wrap: wrap; gap: .55rem; list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.case-studies-intro nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .35rem .75rem; background: var(--panel); border: 1px solid var(--line); border-radius: .65rem; font-size: .9rem; }
+.case-studies-page .online-grid { margin-top: 1.25rem; }
+@media(max-width: 35rem) {
+  .hero h1 { font-size: clamp(1.75rem, 7.6vw, 2.6rem); }
+  .topbar nav a { padding-block: .65rem; }
+}
