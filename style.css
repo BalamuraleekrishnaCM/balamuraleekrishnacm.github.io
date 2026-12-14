@@ -194,3 +194,8 @@ p + p { margin-top: .65rem; }
   .hero h1 { font-size: clamp(1.75rem, 7.6vw, 2.6rem); }
   .topbar nav a { padding-block: .65rem; }
 }
+
+/* Clear navigation and contact affordances. */
+.footer-links { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+#about .actions { margin-top:1.15rem; }
+@media (max-width:35rem) { .footer-links { width:100%; } .footer-links a { padding-block:.3rem; } }
