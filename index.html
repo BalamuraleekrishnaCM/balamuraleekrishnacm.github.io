@@ -84,6 +84,7 @@
   ]
 }
   </script>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
   <script src="portfolio.js" defer></script>
 </head>
@@ -93,7 +94,16 @@
     <div class="shell topbar-inner">
       <a class="brand" href="#top"><span aria-hidden="true">BC</span>Balamuraleekrishna CM</a>
       <nav aria-label="Main navigation"><a href="#projects">Work</a><a href="https://balamuraleekrishna.in/case-studies.html">Case studies</a><a href="#products">Carpevion</a><a href="#journey">Experience</a><a href="#about">Contact</a></nav>
-      <a class="profile-link" href="https://balamuraleekrishna.in/cv.html">Résumé</a>
+      <div class="page-actions">
+        <a class="profile-link" href="https://balamuraleekrishna.in/cv.html">Résumé</a>
+        <label class="theme-control" hidden>Theme
+          <select data-theme-control>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
     </div>
   </header>
   <main id="main">

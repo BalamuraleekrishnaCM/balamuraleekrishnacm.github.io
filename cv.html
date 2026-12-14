@@ -55,12 +55,22 @@
   }
 }
   </script>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
   <script src="cv-print.js" defer></script>
 </head>
 <body>
   <main class="shell public-profile">
-    <a class="button secondary" href="https://balamuraleekrishna.in/">Back to portfolio</a>
+    <div class="page-actions">
+      <a class="button secondary" href="https://balamuraleekrishna.in/">Back to portfolio</a>
+      <label class="theme-control" hidden>Theme
+        <select data-theme-control>
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
     <a class="button secondary" href="https://balamuraleekrishna.in/case-studies.html">Project case studies</a>
     <header>
       <p class="eyebrow">Public CV</p>
