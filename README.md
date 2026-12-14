@@ -47,6 +47,8 @@ Open `http://localhost:8000/`. External media require an internet connection.
 
 ## Publishing and maintenance
 
+GitHub Actions runs Playwright and axe on Chromium, Firefox and WebKit, plus mobile and desktop Lighthouse. To reproduce the browser tests locally, run `npm ci`, `npx playwright install` and `npx playwright test`. The browser results include the Chromium-generated résumé PDF.
+
 The site is hosted on GitHub Pages using the custom domain `balamuraleekrishna.in`. Keep canonical URLs, the sitemap, domain configuration and search verification files intact when editing. Check responsive layout, keyboard navigation, links and media before publishing changes.
 
 Professional projects and third-party media belong to their respective organisations and rights holders. This site does not distribute confidential employer source code. No blanket source or media licence is granted by this README.
