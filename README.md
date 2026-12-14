@@ -26,7 +26,7 @@ This repository contains the source of my personal professional website, coverin
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Portfolio, project catalogue, media and professional profiles |
-| `cv.html` | Public professional résumé |
+| `cv.html` | Public professional resume |
 | `style.css` | Responsive design system, light and dark appearance |
 | `portfolio.js` | Client-side project filtering |
 | `assets/` | Local visual assets |
