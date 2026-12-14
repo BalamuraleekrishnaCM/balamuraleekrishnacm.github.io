@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Project Case Studies | Balamuraleekrishna CM</title>
   <meta name="description" content="Unity and AR/VR case studies by Balamuraleekrishna CM, covering EXARMS medical XR, industrial VR training, immersive education, games, and Carpevion projects.">
   <link rel="canonical" href="https://balamuraleekrishna.in/case-studies.html">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="case-studies-page">
@@ -16,7 +17,16 @@
     <div class="shell topbar-inner">
       <a class="brand" href="https://balamuraleekrishna.in/"><span aria-hidden="true">BC</span>Balamuraleekrishna CM</a>
       <nav aria-label="Portfolio navigation"><a href="https://balamuraleekrishna.in/#projects">Work</a><a href="https://balamuraleekrishna.in/case-studies.html" aria-current="page">Case studies</a></nav>
-      <a class="profile-link" href="https://balamuraleekrishna.in/cv.html">Résumé</a>
+      <div class="page-actions">
+        <a class="profile-link" href="https://balamuraleekrishna.in/cv.html">Résumé</a>
+        <label class="theme-control" hidden>Theme
+          <select data-theme-control aria-label="Theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
     </div>
   </header>
   <main class="shell" id="main">
