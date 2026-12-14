@@ -22,14 +22,25 @@
     applyTheme();
 
     document.addEventListener('DOMContentLoaded', () => {
-        const control = document.querySelector('[data-theme-control]');
+        const control = document.querySelector('.theme-control');
         if (!control) return;
 
-        control.value = theme;
-        control.closest('label').hidden = false;
-        control.addEventListener('change', () => {
-            theme = control.value;
+        const buttons = [...control.querySelectorAll('[data-theme-option]')];
+        function updateButtons() {
+            for (const button of buttons) {
+                button.setAttribute('aria-pressed', String(button.dataset.themeOption === theme));
+            }
+        }
+
+        updateButtons();
+        control.hidden = false;
+        control.addEventListener('click', (event) => {
+            const button = event.target.closest('[data-theme-option]');
+            if (!button) return;
+
+            theme = button.dataset.themeOption;
             applyTheme();
+            updateButtons();
             try {
                 localStorage.setItem(key, theme);
             } catch {

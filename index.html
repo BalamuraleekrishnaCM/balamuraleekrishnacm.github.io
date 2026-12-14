@@ -96,13 +96,11 @@
       <nav aria-label="Main navigation"><a href="#projects">Work</a><a href="https://balamuraleekrishna.in/case-studies.html">Case studies</a><a href="#products">Carpevion</a><a href="#journey">Experience</a><a href="#about">Contact</a></nav>
       <div class="page-actions">
         <a class="profile-link" href="https://balamuraleekrishna.in/cv.html">Résumé</a>
-        <label class="theme-control" hidden>Theme
-          <select data-theme-control aria-label="Theme">
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </label>
+        <div class="theme-control" role="group" aria-label="Color theme" hidden>
+          <button type="button" data-theme-option="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-option="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-option="system" aria-pressed="true">System</button>
+        </div>
       </div>
     </div>
   </header>
