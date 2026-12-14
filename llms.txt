@@ -1,0 +1,24 @@
+# Balamuraleekrishna CM
+
+> Professional portfolio of a Unity developer and AR/VR engineer based in Kerala, India, with 6+ years of development experience.
+
+The portfolio documents individual contributions to professional projects and independent development under the Carpevion brand. It distinguishes team contributions, learning repositories, prototypes and planned products from released software.
+
+## Portfolio pages
+
+- [Home](https://balamuraleekrishna.in/): Selected projects, career, engineering expertise and public demonstrations.
+- [Professional résumé](https://balamuraleekrishna.in/cv.html): Experience, skills and education.
+- [Project case studies](https://balamuraleekrishna.in/case-studies.html): Projects grouped by employer and independent work.
+- [EXARMS case study](https://balamuraleekrishna.in/exarms.html): Contributions to XR Horizon's mixed reality surgical visualization platform.
+- [Carpevion projects](https://balamuraleekrishna.in/#products): Independent software, XR, games and technology projects.
+- [Professional contact](https://balamuraleekrishna.in/#about): LinkedIn contact pathway for career and technical inquiries.
+
+## Public profiles
+
+- [LinkedIn](https://www.linkedin.com/in/balamuraleekrishnacm/)
+- [Personal GitHub](https://github.com/BalamuraleekrishnaCM)
+- [Personal YouTube](https://www.youtube.com/@balamuraleekrishna_cm)
+- [Carpevion GitHub](https://github.com/Carpevion)
+- [Carpevion website](https://carpevion.github.io/)
+
+Professional project names and third-party media belong to their respective rights holders. Refer to the individual case studies for attribution and scope.
