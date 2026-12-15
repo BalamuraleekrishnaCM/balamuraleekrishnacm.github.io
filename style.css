@@ -311,3 +311,33 @@ p + p { margin-top: .65rem; }
 }
 
 button:disabled { cursor: not-allowed; opacity: .6; }
+
+.theme-buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: .15rem;
+  padding: .15rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--surface);
+}
+.theme-buttons button {
+  min-height: 2.35rem;
+  padding: .15rem .5rem;
+  border: 1px solid transparent;
+  border-radius: .45rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.theme-buttons button:hover { background: var(--panel); }
+.theme-buttons button[aria-pressed="true"] {
+  border-color: var(--line);
+  background: var(--panel);
+  color: var(--green);
+  font-weight: 700;
+}
+.theme-buttons button:focus-visible { outline-offset: 1px; }
+@media print { .theme-buttons { display: none; } }
