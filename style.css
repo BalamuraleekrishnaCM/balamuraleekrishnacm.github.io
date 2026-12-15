@@ -22,7 +22,14 @@
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 .page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.theme-control { display: inline-flex; font-size: 0; }
+.theme-control {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--muted);
+  font-size: .85rem;
+  white-space: nowrap;
+}
 .page-actions > a,
 .page-actions .theme-control select {
   display: inline-flex;
@@ -37,8 +44,10 @@
 }
 .page-actions > a { font-weight: 700; text-decoration: none; }
 .page-actions .theme-control select {
+  display: block;
   color: var(--ink);
   font-family: inherit;
+  appearance: auto;
   cursor: pointer;
 }
 .page-actions > a:hover,
