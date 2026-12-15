@@ -22,19 +22,39 @@
     applyTheme();
 
     document.addEventListener('DOMContentLoaded', () => {
-        const control = document.querySelector('[data-theme-control]');
-        if (!control) return;
+        const group = document.querySelector('[data-theme-buttons]');
+        const select = document.querySelector('[data-theme-control]');
+        const buttons = group ? [...group.querySelectorAll('button')] : [];
 
-        control.value = theme;
-        control.closest('label').hidden = false;
-        control.addEventListener('change', () => {
-            theme = control.value;
+        function selectTheme(value) {
+            if (!themes.includes(value)) return;
+            theme = value;
             applyTheme();
+            updateButtons();
             try {
                 localStorage.setItem(key, theme);
             } catch {
                 // The selection still applies to the current page.
             }
-        });
+        }
+
+        function updateButtons() {
+            buttons.forEach(button => {
+                button.setAttribute('aria-pressed', String(button.value === theme));
+            });
+        }
+
+        if (group) {
+            updateButtons();
+            buttons.forEach(button => {
+                button.addEventListener('click', () => selectTheme(button.value));
+            });
+            group.hidden = false;
+        }
+        if (select) {
+            select.value = theme;
+            select.closest('label').hidden = false;
+            select.addEventListener('change', () => selectTheme(select.value));
+        }
     });
 })();
