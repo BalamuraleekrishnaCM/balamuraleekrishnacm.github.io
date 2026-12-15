@@ -24,6 +24,22 @@
 .page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
 .theme-control { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink); font-size: .85rem; }
 .theme-control select { min-height: 2.75rem; padding-inline: .5rem; border: 1px solid var(--muted); border-radius: .55rem; background: var(--panel); color: var(--ink); font: inherit; }
+.topbar .page-actions { gap: .5rem; }
+.topbar .page-actions .profile-link,
+.topbar .theme-control select {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 .75rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--panel);
+  font-size: .85rem;
+}
+.topbar .theme-control { gap: 0; font-size: 0; }
+.topbar .theme-control select { cursor: pointer; }
+.topbar .page-actions .profile-link:hover,
+.topbar .theme-control select:hover { border-color: var(--green); }
 .theme-control select:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 @media print {
   :root[data-theme] { color-scheme: light; }
