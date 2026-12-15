@@ -22,36 +22,41 @@
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 .page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.theme-control {
+.theme-control, .page-actions > a {
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
-  color: var(--muted);
-  font-size: .85rem;
-  white-space: nowrap;
-}
-.page-actions > a,
-.page-actions .theme-control select {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   min-height: 2.75rem;
-  padding: 0 .75rem;
   border: 1px solid var(--line);
-  border-radius: .55rem;
+  border-radius: .65rem;
   background: var(--panel);
   font-size: .85rem;
 }
-.page-actions > a { font-weight: 700; text-decoration: none; }
+.page-actions > a {
+  justify-content: center;
+  padding-inline: .8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.theme-control {
+  gap: .5rem;
+  padding-inline: .65rem .35rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
 .page-actions .theme-control select {
-  display: block;
+  min-height: 2.625rem;
+  padding-inline: .2rem;
+  border: 0;
+  background: transparent;
   color: var(--ink);
-  font-family: inherit;
+  font: inherit;
+  font-weight: 600;
   appearance: auto;
   cursor: pointer;
 }
 .page-actions > a:hover,
-.page-actions .theme-control select:hover { border-color: var(--green); }
+.theme-control:hover,
+.theme-control:focus-within { border-color: var(--green); }
 .theme-control select:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 @media print {
   :root[data-theme] { color-scheme: light; }
