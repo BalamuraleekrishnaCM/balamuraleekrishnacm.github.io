@@ -19,6 +19,8 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/seo.py
       - run: python3 scripts/security.py
+      - run: python3 scripts/validate-extras.py
+      - run: node --check sw.js && node --check pwa.js
       - run: node --check portfolio.js && node --check theme.js && node --check cv-print.js
       - name: Validate one-page text PDF
         run: |

@@ -15,7 +15,7 @@ jobs:
           set -euo pipefail
           domain=balamuraleekrishna.in
           getent ahosts "$domain"
-          for path in / /robots.txt /sitemap.xml /cv.html /recruiters.html; do
+          for path in / /robots.txt /sitemap.xml /cv.html /recruiters.html /rss.xml /manifest.webmanifest /sw.js /assets/contact-qr.svg /ml/ /ml/recruiters.html /ml/contact.html; do
             curl --fail --silent --show-error --max-time 20 "https://$domain$path" -o /dev/null
           done
           curl --fail --silent --show-error --max-time 20 --location "http://$domain/" -o /dev/null -w '%{url_effective}\n' | grep -F "https://$domain/"

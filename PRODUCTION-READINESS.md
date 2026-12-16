@@ -12,5 +12,20 @@ Source changes are proposed on a non-deploying branch. Do not merge until CI is 
 - Review family and memories content for consent and sensitive details. Noindex is not privacy; delete content and purge history if confidential.
 - Validate PDF extraction and visual layout, actual browser/device behavior, accessibility including manual screen-reader checks, real production deployment, and external links.
 - Confirm rights to screenshots and demos, project maturity and role descriptions; no invented metrics, clinical claims, certificates or testimonials.
-- Optional PWA and multilingual support deferred unless requested. 
+- PWA and Malayalam core professional pages implemented; verify offline behavior, actual installation on target devices, translation quality and RSS discovery before production. Full CV and case studies remain in English. 
 - Monitoring is configured in repository workflow and will only run on the default branch after release. GitHub cron is best-effort, not an uptime SLA. 
+
+## Management links
+
+| Resource | Link |
+| --- | --- |
+| Production website | [Open website](https://balamuraleekrishna.in/) |
+| Consolidated implementation | [PR #10](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/pull/10) |
+| CI/CD | [GitHub Actions](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/actions) |
+| Repository security | [GitHub Security](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/security) |
+| Hosting settings | [GitHub Pages](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/settings/pages) |
+| Readiness checklist | [PRODUCTION-READINESS.md](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/blob/feature/portfolio-production-hardening/PRODUCTION-READINESS.md) |
+| Google indexing | [Search Console](https://search.google.com/search-console) |
+| Bing indexing | [Bing Webmaster Tools](https://www.bing.com/webmasters) |
+
+Search Console and Bing require owner sign-in, property verification and sitemap submission. These links do not establish that indexing or deployment has occurred.

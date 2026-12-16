@@ -4,7 +4,8 @@ const { AxeBuilder } = require('@axe-core/playwright');
 (async () => {
   const engine = {chromium,firefox,webkit}[process.env.BROWSER || 'chromium'];
   const browser = await engine.launch({headless: true});
-  const paths = fs.readdirSync('.').filter(p => p.endsWith('.html') && !p.startsWith('google') && p !== '404.html').map(p => p === 'index.html' ? '/' : '/' + p);
+  const paths = fs.readdirSync('.').filter(p => p.endsWith('.html') && !p.startsWith('google') && !['404.html','offline.html'].includes(p)).map(p => p === 'index.html' ? '/' : '/' + p);
+  paths.push('/ml/', '/ml/contact.html', '/ml/recruiters.html');
   const problems = [];
   try {
     for (const viewport of [{width:390,height:844},{width:768,height:1024},{width:1440,height:900},{width:2560,height:1440}]) {
@@ -44,6 +45,30 @@ const { AxeBuilder } = require('@axe-core/playwright');
     const response = await page.request.get('http://127.0.0.1:8000/assets/Balamuraleekrishna-CM-Resume.pdf');
     if (!response.ok() || !(await response.body()).subarray(0,5).equals(Buffer.from('%PDF-'))) problems.push(['resume PDF']);
     await context.close();
+    if ((process.env.BROWSER || 'chromium') === 'chromium') {
+      const offlineContext = await browser.newContext({serviceWorkers:'allow'});
+      const offlinePage = await offlineContext.newPage();
+      await offlinePage.goto('http://127.0.0.1:8000/');
+      await offlinePage.evaluate(async () => {
+        await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(new Error('PWA installation timeout')),30000))]);
+      });
+      await offlinePage.reload();
+      await offlinePage.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+      const cached = await offlinePage.evaluate(async () => {
+        const keys = await caches.keys();
+        const cache = await caches.open(keys.find(key => key.startsWith('portfolio-public-')));
+        return (await cache.keys()).map(request => new URL(request.url).pathname);
+      });
+      if (cached.includes('/family.html') || cached.includes('/memories.html')) problems.push(['PWA privacy cache']);
+      await offlineContext.setOffline(true);
+      await offlinePage.goto('http://127.0.0.1:8000/recruiters.html');
+      if (!(await offlinePage.locator('h1').isVisible())) problems.push(['PWA offline recruiter']);
+      await offlinePage.goto('http://127.0.0.1:8000/ml/');
+      if (await offlinePage.locator('html').getAttribute('lang') !== 'ml') problems.push(['PWA offline Malayalam']);
+      await offlinePage.goto('http://127.0.0.1:8000/family.html');
+      if (!(await offlinePage.getByRole('heading',{name:"You're offline"}).isVisible())) problems.push(['PWA private route not excluded']);
+      await offlineContext.close();
+    }
   } finally { await browser.close(); }
   fs.mkdirSync('reports',{recursive:true});
   fs.writeFileSync('reports/browser.json',JSON.stringify({pages:paths.length,viewports:4,problems},null,2));

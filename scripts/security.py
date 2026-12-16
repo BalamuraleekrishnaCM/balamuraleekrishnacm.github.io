@@ -13,7 +13,7 @@ dangerous = {
     "dynamic execution": r"\b(?:eval|Function)\s*\(",
 }
 fail = False
-for path in [*root.glob("*.html"), *root.glob("*.js"), *root.glob("assets/*.svg")]:
+for path in [*root.glob("*.html"), *root.glob("ml/*.html"), *root.glob("*.js"), *root.glob("assets/*.svg")]:
     text = path.read_text(encoding="utf-8")
     for label, pattern in {**patterns, **(dangerous if path.suffix == ".js" else {})}.items():
         if re.search(pattern, text):
