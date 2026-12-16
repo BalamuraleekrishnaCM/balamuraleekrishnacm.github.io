@@ -58,9 +58,36 @@
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
   <script src="cv-print.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://balamuraleekrishna.in/cv.html#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://balamuraleekrishna.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Resume",
+          "item": "https://balamuraleekrishna.in/cv.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <main class="shell public-profile">
+    <nav class="seo-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Resume</span></nav>
+
     <div class="page-actions">
       <a class="button secondary" href="https://balamuraleekrishna.in/">Back to portfolio</a>
       <div class="theme-buttons" data-theme-buttons role="group" aria-label="Theme" hidden>

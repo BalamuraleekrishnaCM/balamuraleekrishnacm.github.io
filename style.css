@@ -341,3 +341,7 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 }
 .theme-buttons button:focus-visible { outline-offset: 1px; }
 @media print { .theme-buttons { display: none; } }
+
+/* Compact, visible breadcrumb navigation. */
+.seo-breadcrumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem; margin-block: .75rem 1rem; font-size: .875rem; }
+.seo-breadcrumbs a { text-decoration: underline; }
