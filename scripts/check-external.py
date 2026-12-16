@@ -6,7 +6,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit, urldefrag
 from seo import ROOT, DOMAIN, Page
 
-links = sorted({urldefrag(h)[0] for p in ROOT.glob("*.html") for h in Page(p).links if urlsplit(h).scheme in ("https","http") and urlsplit(h).netloc != urlsplit(DOMAIN).netloc})
+links = sorted({urldefrag(h)[0] for p in ROOT.glob("**/*.html") if not any(part.startswith(".") or part in ("node_modules","reports") for part in p.relative_to(ROOT).parts) and p.name not in ("family.html","memories.html","offline.html","404.html") and not any("noindex" in directive.lower() for directive in Page(p).meta.get("robots",[])) for h in Page(p).links if urlsplit(h).scheme in ("https","http") and urlsplit(h).netloc != urlsplit(DOMAIN).netloc})
 def check(url):
     for method in ("HEAD","GET"):
         try:

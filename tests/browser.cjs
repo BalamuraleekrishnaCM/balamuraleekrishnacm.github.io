@@ -33,10 +33,13 @@ const { AxeBuilder } = require('@axe-core/playwright');
     const page = await context.newPage();
     await page.goto('http://127.0.0.1:8000/');
     const search = page.locator('#project-search');
+    // Regression checks retained from PR #5, adapted to the current site.
+    await page.getByRole('link', {name:'Skip to content'}).press('Enter');
+    if (!page.url().endsWith('#main')) problems.push(['keyboard skip link']);
     await search.fill('EXARMS');
     if (!(await page.locator('#exarms').isVisible()) || await page.locator('#farmville-2').isVisible()) problems.push(['project search']);
     await search.fill('');
-    await page.locator('[data-filter="medical"]').click();
+    await page.locator('[data-filter="medical"]').press('Enter');
     if (await page.locator('#farmville-2').isVisible()) problems.push(['project category filter']);
     await page.locator('[data-filter="all"]').click();
     await page.locator('[data-theme-buttons] button[value="dark"]').click();
@@ -44,6 +47,18 @@ const { AxeBuilder } = require('@axe-core/playwright');
     if (await page.locator('html').getAttribute('data-theme') !== 'dark') problems.push(['theme persistence']);
     const response = await page.request.get('http://127.0.0.1:8000/assets/Balamuraleekrishna-CM-Resume.pdf');
     if (!response.ok() || !(await response.body()).subarray(0,5).equals(Buffer.from('%PDF-'))) problems.push(['resume PDF']);
+    await page.addInitScript(() => { window.print = () => document.documentElement.dataset.printInvoked = 'true'; });
+    await page.goto('http://127.0.0.1:8000/cv.html');
+    await page.locator('#print-cv').click();
+    if (await page.locator('html').getAttribute('data-print-invoked') !== 'true') problems.push(['CV print action']);
+    for (const path of ['/', '/cv.html']) {
+      await page.goto('http://127.0.0.1:8000'+path);
+      const policy = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
+      for (const script of await page.locator('script[type="application/ld+json"]').allTextContents()) {
+        const hash = require('node:crypto').createHash('sha256').update(script).digest('base64');
+        if (!policy.includes("'sha256-"+hash+"'")) problems.push([path,'JSON-LD CSP hash']);
+      }
+    }
     await context.close();
     if ((process.env.BROWSER || 'chromium') === 'chromium') {
       const offlineContext = await browser.newContext({serviceWorkers:'allow'});
