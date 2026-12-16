@@ -53,5 +53,9 @@
     let target; try { target = document.getElementById(decodeURIComponent(link.hash.slice(1))); } catch { return; }
     if (target?.closest('[hidden]')) reset();
   });
+  window.addEventListener('hashchange', () => {
+    let target; try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; }
+    if (target?.closest('[hidden]')) reset();
+  });
   applyFilter();
 })();
