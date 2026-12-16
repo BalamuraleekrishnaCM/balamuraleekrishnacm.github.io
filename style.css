@@ -435,3 +435,8 @@ body { line-height:1.7; }
 
 .contact-qr { display:block; width:min(100%,222px); height:auto; background:#fff; border:1px solid var(--line); border-radius:8px; }
 html[lang=ml] body { line-height:1.9; }
+
+/* Reserve theme controls before hydration to prevent header layout shifts. */
+.theme-buttons[hidden] { display: inline-flex !important; visibility: hidden; }
+.theme-buttons button { font-weight: 700; }
+@media print { .theme-buttons[hidden] { display: none !important; } }
