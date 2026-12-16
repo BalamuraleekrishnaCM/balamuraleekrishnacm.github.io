@@ -64,7 +64,7 @@ def main():
         require(page.h1 == 1, "one H1 required")
         require(page.main == 1, "one main landmark required")
         require(bool(page.lang), "html lang required")
-        for key in ("description","viewport","robots","og:title","og:description","og:url","og:type","twitter:card","twitter:title","twitter:description"):
+        for key in ("description","viewport","robots","og:title","og:description","og:url","og:type","twitter:card","twitter:title","twitter:description","og:image","og:image:alt","twitter:image","twitter:image:alt"):
             require(len(page.meta.get(key,[])) == 1 and bool(page.meta[key][0]), f"missing/duplicate {key}")
         require(page.meta.get("og:url") == [expected], "og:url differs from canonical")
         for value, seen, field in [(page.titles, titles,"title"),(page.meta.get("description",[]),descriptions,"description")]:
@@ -81,7 +81,10 @@ def main():
         for img in page.images:
             require("alt" in img, "image missing alt")
             if not img.get("width") or not img.get("height"): warnings.append(f"{name}: image dimensions missing: {img.get('src')}")
-        if not page.meta.get("og:image"): warnings.append(f"{name}: social preview image not configured")
+        for key in ("og:image", "twitter:image"):
+            for image in page.meta.get(key, []):
+                parts = urlsplit(image)
+                require(parts.scheme == "https" and parts.netloc == urlsplit(DOMAIN).netloc and (ROOT / parts.path.lstrip("/")).is_file(), f"{key} missing local image")
         if "noindex" not in ",".join(page.meta.get("robots",[])).lower(): indexed.append(expected)
         for href in page.links:
             target = urlsplit(urljoin(expected, href))

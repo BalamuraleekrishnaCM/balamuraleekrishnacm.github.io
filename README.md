@@ -50,3 +50,7 @@ Open `http://localhost:8000/`. External media require an internet connection.
 The site is hosted on GitHub Pages using the custom domain `balamuraleekrishna.in`. Keep canonical URLs, the sitemap, domain configuration and search verification files intact when editing. Check responsive layout, keyboard navigation, links and media before publishing changes.
 
 Professional projects and third-party media belong to their respective organisations and rights holders. This site does not distribute confidential employer source code. No blanket source or media licence is granted by this README.
+
+## SEO quality checks
+
+Run `python3 scripts/seo.py --write` after adding or changing a public page, then `python3 scripts/seo.py`. GitHub Actions runs read-only validation on the checked-out code, external-link review, responsive/accessibility tests, and Lighthouse budgets. No deployment step is included in this workflow. See `SEO-CHANGELOG.md` for pending privacy, verification and production checks.

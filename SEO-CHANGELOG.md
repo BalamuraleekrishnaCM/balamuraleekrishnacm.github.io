@@ -9,4 +9,6 @@ Base: 9398bd2b5b31342c18df196d362bbc41004203bd. No production deployment is auth
 - Excluded family.html from sitemap and set noindex pending privacy review. This does not remove public access or Git history; review personal content before merging.
 - Existing URLs, theme scripts and CSP directives retained. Decorative images retain empty alt. Existing Google verification file retained.
 
-Pending: approved raster social image, YouTube ownership verification, Bing token, Search Console/production HTTP checks, privacy review, original articles, browser accessibility/performance validation. No live search ranking is promised.
+Added a 1200 × 630 palette-optimized PNG social preview (3,245 bytes), with descriptive image metadata. Added non-deploying CI jobs for static validation, external links, accessibility and mobile/desktop rendering, and Lighthouse budgets.
+
+Pending: social card review, YouTube ownership verification, Bing token, Search Console/production HTTP checks, privacy review, original articles, browser accessibility/performance validation. No live search ranking is promised.
