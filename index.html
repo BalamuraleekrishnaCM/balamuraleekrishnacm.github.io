@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-bQ8dXCvXeXJNVUziHQ5+EsAW4CDt+CsyrGCEWg1OREg='; style-src 'self'; img-src 'self' https://i.ytimg.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-bQ8dXCvXeXJNVUziHQ5+EsAW4CDt+CsyrGCEWg1OREg='; style-src 'self'; img-src 'self' https://i.ytimg.com; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#152137">
@@ -83,6 +83,7 @@
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
   <script src="portfolio.js" defer></script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -107,7 +108,7 @@
         <h1 id="name">Balamuraleekrishna <em>CM</em></h1>
         <p class="profile-role">Unity Developer &amp; AR/VR Engineer</p>
         <p>I build Unity and C# applications for medical XR, industrial training, immersive education and games. My work combines real-time 3D engineering, hardware integration and technical coordination.</p>
-        <div class="actions hero-actions"><a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a><a class="button secondary" href="/contact.html">Contact for opportunities</a></div><p class="hero-index"><a href="https://balamuraleekrishna.in/case-studies.html">Case studies</a><span aria-hidden="true">·</span><a href="https://balamuraleekrishna.in/cv.html">Professional resume</a></p>
+        <div class="actions hero-actions"><a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a><a class="button secondary" href="/contact.html">Contact for opportunities</a><a class="button secondary" href="/recruiters.html">Recruiter overview</a></div><p class="hero-index"><a href="https://balamuraleekrishna.in/case-studies.html">Case studies</a><span aria-hidden="true">·</span><a href="https://balamuraleekrishna.in/cv.html">Professional resume</a></p>
       <nav class="social-bar" aria-label="Social media profiles"><a href="https://www.linkedin.com/in/balamuraleekrishnacm/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2"/><path d="M11 21V9h4v2c4-5 7-1 7 3v7h-4v-7c0-3-3-3-3 0v7z"/></svg></a><a href="https://github.com/BalamuraleekrishnaCM" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 0 0-3 19.5v-3c-3 .7-4-1.5-4-1.5-.5-1-1-1-1-1 2-.5 2 2 5 1.5l1-1c-4-.5-6-2-6-5 0-2 1-3 2-4-.5-1-.5-2 0-3 2 0 3 1 4 1a13 13 0 0 1 4 0c1 0 2-1 4-1 .5 1 .5 2 0 3 1 1 2 2 2 4 0 3-2 4.5-6 5l1 2v3A10 10 0 0 0 12 2z"/></svg></a><a href="https://www.youtube.com/@balamuraleekrishna_cm" aria-label="Personal professional YouTube channel" title="Balamuraleekrishna CM — Personal YouTube"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 8 6 4-6 4z" fill="var(--panel)"/></svg></a></nav></div>
       <div class="hero-art">
         <div class="hero-art-heading"><span>Focus / Immersive systems</span><span>01</span></div>
@@ -126,7 +127,7 @@
           <button type="button" data-filter="education" aria-pressed="false">Education</button>
           <button type="button" data-filter="other" aria-pressed="false">Other XR</button>
         </div>
-        <p class="sr-only" role="status" id="filter-status"></p>
+        <div class="project-search" hidden><label for="project-search">Search professional projects</label><input type="search" id="project-search" placeholder="Project, technology or employer" autocomplete="off"></div><p class="sr-only" role="status" id="filter-status"></p>
       </div>
       <div class="project-grid featured-work">
         <article class="project medical feature" id="exarms" data-category="medical">
@@ -189,7 +190,7 @@
       </div>
     </section>
     <section class="shell content-section" id="products" aria-labelledby="product-showcase">
-<p class="section-kicker">02 / Independent development</p><div class="project medical brand-feature"><p class="tag">Personal software projects</p><h2 id="product-showcase">Independent Projects</h2><p class="section-intro">Independent XR tools, applications and games, developed independently. Separate from my professional employer projects.</p><div class="actions"><a class="button primary" href="https://github.com/Carpevion">Projects on GitHub ↗</a><a class="button secondary" href="https://carpevion.in/">Project website ↗</a></div></div>
+<p class="section-kicker">02 / Independent development</p><div class="project medical brand-feature"><p class="tag">Personal software projects</p><h2 id="product-showcase">Carpevion — Independent Projects</h2><p class="section-intro">Independent XR tools, applications and games, developed independently. Separate from my professional employer projects.</p><div class="actions"><a class="button primary" href="https://github.com/Carpevion">Projects on GitHub ↗</a><a class="button secondary" href="https://carpevion.in/">Project website ↗</a></div></div>
 <div class="studio"><h3>XR, media &amp; developer tools</h3><div class="online-grid"><article class="online-card"><p class="tag">Mixed reality</p><h3>Mixed Reality Video Player</h3><p>Immersive mixed-reality video playback.</p><a href="https://github.com/Carpevion/carpevion-mr-player" aria-label="View repository for Mixed Reality Video Player">View repository ↗</a></article>
 <article class="online-card"><p class="tag">Unity · Android</p><h3>Android Video Player</h3><p>Android video player built with Unity.</p><a href="https://github.com/Carpevion/carpevion-video" aria-label="View repository for Android Video Player">View repository ↗</a></article>
 <article class="online-card"><p class="tag">Unity package</p><h3>Glass UI Toolkit</h3><p>Liquid Glass-style uGUI and TextMeshPro interfaces.</p><a href="https://github.com/Carpevion/carpevion-glass-ui" aria-label="View repository for Glass UI Toolkit">View repository ↗</a></article>
