@@ -41,7 +41,7 @@ const { AxeBuilder } = require('@axe-core/playwright');
     await page.locator('[data-theme-buttons] button[value="dark"]').click();
     await page.reload();
     if (await page.locator('html').getAttribute('data-theme') !== 'dark') problems.push(['theme persistence']);
-    const response = await page.request.get('http://127.0.0.1:8000/assets/balamuraleekrishna-cm-resume.pdf');
+    const response = await page.request.get('http://127.0.0.1:8000/assets/Balamuraleekrishna-CM-Resume.pdf');
     if (!response.ok() || !(await response.body()).subarray(0,5).equals(Buffer.from('%PDF-'))) problems.push(['resume PDF']);
     await context.close();
   } finally { await browser.close(); }

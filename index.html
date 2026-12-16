@@ -96,7 +96,7 @@
   <header class="topbar">
     <div class="shell topbar-inner">
       <a class="brand" href="#top"><span aria-hidden="true">BC</span>Balamuraleekrishna CM</a>
-      <nav aria-label="Main navigation"><a href="/" aria-current="page">Home</a><a href="/about.html">About</a><a href="/professional.html">Experience</a><a href="/#projects">Projects</a><a href="/case-studies.html">Case studies</a><a href="/events.html">Events</a><a href="/journey.html">Journey</a><a href="/contact.html">Contact</a></nav>
+      <nav aria-label="Main navigation"><a href="/" aria-current="page">Home</a><a href="/about.html">About</a><a href="/professional.html">Experience</a><a href="/#projects">Projects</a><a href="/case-studies.html">Case studies</a><a href="/events.html">Events</a><a href="/journey.html">Journey</a><a href="/recruiters.html">For recruiters</a><a href="/contact.html">Contact</a></nav>
       <div class="page-actions">
         <a class="profile-link" href="https://balamuraleekrishna.in/cv.html">Resume</a>
         <div class="theme-buttons" data-theme-buttons role="group" aria-label="Theme" hidden>
@@ -114,7 +114,7 @@
         <h1 id="name">Balamuraleekrishna <em>CM</em></h1>
         <p class="profile-role">Unity Developer &amp; AR/VR Engineer</p>
         <p>I build Unity and C# applications for medical XR, industrial training, immersive education and games. My work combines real-time 3D engineering, hardware integration and technical coordination.</p>
-        <div class="actions hero-actions"><a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a><a class="button secondary" href="/contact.html">Contact for opportunities</a><a class="button secondary" href="/recruiters.html">Recruiter overview</a></div><p class="hero-index"><a href="https://balamuraleekrishna.in/case-studies.html">Case studies</a><span aria-hidden="true">·</span><a href="https://balamuraleekrishna.in/cv.html">Professional resume</a></p>
+        <div class="actions hero-actions"><a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a><a class="button secondary" href="/recruiters.html">For recruiters</a></div><p class="hero-index"><a href="https://balamuraleekrishna.in/case-studies.html">Case studies</a><span aria-hidden="true">·</span><a href="https://balamuraleekrishna.in/cv.html">Professional resume</a><span aria-hidden="true">·</span><a href="/assets/Balamuraleekrishna-CM-Resume.pdf" download>Download PDF</a></p>
       <nav class="social-bar" aria-label="Social media profiles"><a href="https://www.linkedin.com/in/balamuraleekrishnacm/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2"/><path d="M11 21V9h4v2c4-5 7-1 7 3v7h-4v-7c0-3-3-3-3 0v7z"/></svg></a><a href="https://github.com/BalamuraleekrishnaCM" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 0 0-3 19.5v-3c-3 .7-4-1.5-4-1.5-.5-1-1-1-1-1 2-.5 2 2 5 1.5l1-1c-4-.5-6-2-6-5 0-2 1-3 2-4-.5-1-.5-2 0-3 2 0 3 1 4 1a13 13 0 0 1 4 0c1 0 2-1 4-1 .5 1 .5 2 0 3 1 1 2 2 2 4 0 3-2 4.5-6 5l1 2v3A10 10 0 0 0 12 2z"/></svg></a><a href="https://www.youtube.com/@balamuraleekrishna_cm" aria-label="Personal professional YouTube channel" title="Balamuraleekrishna CM — Personal YouTube"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 8 6 4-6 4z" fill="var(--panel)"/></svg></a></nav></div>
       <div class="hero-art">
         <div class="hero-art-heading"><span>Focus / Immersive systems</span><span>01</span></div>
@@ -126,14 +126,14 @@
     <section class="shell content-section" id="projects" aria-labelledby="project-title">
       <div class="section-title">
         <div><p class="section-kicker">01 / Selected work</p><h2 id="project-title">Featured projects</h2><p class="section-intro">A cross-section of medical XR, game production and immersive applications, with individual contributions identified.</p></div>
-        <div class="filters" role="group" aria-label="Filter projects" hidden>
+        <div class="project-search" id="project-search-controls" hidden><label for="project-search">Search projects</label><input id="project-search" type="search" placeholder="Search Unity, EXARMS, games, training…" autocomplete="off"><button class="button secondary" type="button" id="clear-project-search">Clear</button></div><div class="filters" role="group" aria-label="Filter projects" hidden>
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="medical" aria-pressed="false">Medical XR</button>
           <button type="button" data-filter="games" aria-pressed="false">Games</button>
           <button type="button" data-filter="education" aria-pressed="false">Education</button>
-          <button type="button" data-filter="other" aria-pressed="false">Other XR</button>
+          <button type="button" data-filter="other" aria-pressed="false">Other XR</button><button type="button" data-filter="independent" aria-pressed="false">Independent</button><button type="button" data-filter="archive" aria-pressed="false">Earlier projects</button>
         </div>
-        <div class="project-search" hidden><label for="project-search">Search professional projects</label><input type="search" id="project-search" placeholder="Project, technology or employer" autocomplete="off"></div><p class="sr-only" role="status" id="filter-status"></p>
+        <p class="section-intro" role="status" id="filter-status" aria-live="polite"></p><p id="project-no-results" hidden>No matching projects. Try another search or select All.</p>
       </div>
       <div class="project-grid featured-work">
         <article class="project medical feature" id="exarms" data-category="medical">
