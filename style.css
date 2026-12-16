@@ -407,3 +407,18 @@ body { line-height:1.7; }
  .public-profile dl { border:0; padding:0; }
  .public-profile dt::before { display:none; }
 }
+
+/* Recruiter and project discovery additions */
+.project-search { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; margin:1rem 0; }
+.project-search label { font-weight:700; }
+.project-search input { flex:1 1 15rem; min-width:0; min-height:2.75rem; padding:.55rem .75rem; border:1px solid var(--line); border-radius:.65rem; background:var(--panel); color:var(--ink); font:inherit; }
+.project-search input:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+.recruiter-summary { max-width:54rem; margin-inline:auto; }
+.recruiter-summary section { margin-block:2rem; }
+.recruiter-summary li { margin-block:.5rem; }
+@media print {
+  .topbar,.footer,.skip,.public-profile .actions,.public-profile .page-actions,.public-profile > .button {display:none!important;}
+  :root {color-scheme:light!important;background:#fff;color:#111;}
+  .public-profile {margin:0;padding:0;max-width:none;}
+  .public-profile section {break-inside:avoid;}
+}
