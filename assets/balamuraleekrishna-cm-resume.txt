@@ -1,0 +1,33 @@
+Balamuraleekrishna CM
+Unity / XR Developer | Medical XR | Kerala, India
+balamuraleekrishna.in | linkedin.com/in/balamuraleekrishnacm/
+github.com/BalamuraleekrishnaCM
+PROFESSIONAL SUMMARY
+Unity and C# developer with 6+ years of development experience across AR/VR,
+mixed reality, industrial training, immersive education and games. Hands-on XR
+development, headset testing, build delivery and technical coordination.
+EXPERIENCE
+Unity Developer | XR Horizon | Aug 2025 - present
+EXARMS mixed reality surgical visualization team contribution; headset testing
+and product demonstrations.
+Independent Unity / XR Developer | Jan - Jul 2025
+Freelance Unity development and XR prototyping.
+Senior Engineer, Software Systems | Travancore Analytics | Jul 2023 - Aug 2024
+Developed Unity features for VR training and simulation.
+Unity Developer, AR/VR | Vidwath Innovative Solutions | Nov 2022 - Jul 2023
+Teacher-student interactions and multiplayer VR classroom features.
+Associate Technical Artist | Agni Interactive | Aug 2021 - Nov 2022
+Asset optimization and game production support: FarmVille 2 and GSN Slots.
+Software Developer | Safecare Technology | Nov 2018 - Mar 2019
+Java and web application development for a doctor-booking system.
+Unity Game Developer | Thivra Info Solutions | Aug 2017 - Mar 2018
+Educational game development.
+IT Manager / Junior Software Developer | Palmjazz | Jul 2016 - Jan 2017
+Java development, IT management and software delivery.
+TECHNICAL SKILLS
+Unity 6, C#, URP, OpenXR, XR Interaction Toolkit, Meta XR SDK, AR Foundation,
+Vuforia, DICOM visualization, stereoscopic 3D, HDMI/SDI, AVPro, FFmpeg,
+WebRTC, WebSockets, Mirror, Photon, Meta Quest, Android, Windows, GitHub Actions.
+EDUCATION
+B.Tech., Electronics and Communication Engineering
+Sree Narayana Gurukulam College of Engineering

@@ -19,6 +19,6 @@ The portfolio documents individual contributions to professional projects and in
 - [Personal GitHub](https://github.com/BalamuraleekrishnaCM)
 - [Personal YouTube](https://www.youtube.com/@balamuraleekrishna_cm)
 - [Carpevion GitHub](https://github.com/Carpevion)
-- [Carpevion website](https://carpevion.in/)
+- [Carpevion website](https://carpevion.github.io/)
 
 Professional project names and third-party media belong to their respective rights holders. Refer to the individual case studies for attribution and scope.

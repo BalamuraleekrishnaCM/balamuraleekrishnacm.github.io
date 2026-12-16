@@ -1,0 +1,27 @@
+name: Production domain and TLS monitoring
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: DNS, TLS and public endpoint checks
+        run: |
+          set -euo pipefail
+          domain=balamuraleekrishna.in
+          getent ahosts "$domain"
+          for path in / /robots.txt /sitemap.xml /cv.html /recruiters.html /rss.xml /manifest.webmanifest /sw.js /assets/contact-qr.svg /ml/ /ml/recruiters.html /ml/contact.html; do
+            curl --fail --silent --show-error --max-time 20 "https://$domain$path" -o /dev/null
+          done
+          curl --fail --silent --show-error --max-time 20 --location "http://$domain/" -o /dev/null -w '%{url_effective}\n' | grep -F "https://$domain/"
+          curl --fail --silent --show-error --max-time 20 --location "https://www.$domain/" -o /dev/null -w '%{url_effective}\n' | grep -F "https://$domain/"
+          openssl s_client -connect "$domain:443" -servername "$domain" -verify_hostname "$domain" -verify_return_error </dev/null 2>/dev/null | openssl x509 -noout -checkend 1209600
+          curl --silent --show-error --max-time 20 -D /tmp/headers -o /dev/null "https://$domain/"
+          for header in strict-transport-security x-content-type-options x-frame-options content-security-policy referrer-policy permissions-policy; do
+            grep -qi "^$header:" /tmp/headers || echo "::warning::Missing HTTP header: $header"
+          done

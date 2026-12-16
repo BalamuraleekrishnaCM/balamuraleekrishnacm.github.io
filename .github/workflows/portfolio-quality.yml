@@ -1,0 +1,61 @@
+name: Portfolio quality (no deployment)
+on:
+  pull_request:
+  push:
+    branches: [main, 'feature/portfolio-production-hardening']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 scripts/seo.py
+      - run: python3 scripts/security.py
+      - run: python3 scripts/validate-extras.py
+      - run: node --check sw.js && node --check pwa.js
+      - run: node --check portfolio.js && node --check theme.js && node --check cv-print.js
+      - name: Validate one-page text PDF
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          pdfinfo assets/Balamuraleekrishna-CM-Resume.pdf | grep -E '^Pages: +1$'
+          pdftotext assets/Balamuraleekrishna-CM-Resume.pdf - | grep -F 'Balamuraleekrishna CM'
+  browsers:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --package-lock=false playwright@1.66.0 @axe-core/playwright@4.14.1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
+          BROWSER=${{ matrix.browser }} node tests/browser.cjs
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --package-lock=false @lhci/cli@0.16.1
+      - run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
+          export CHROME_PATH="$(command -v google-chrome)"
+          npx lhci collect
+          npx lhci assert
