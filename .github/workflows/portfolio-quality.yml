@@ -2,7 +2,7 @@ name: Portfolio quality (no deployment)
 on:
   pull_request:
   push:
-    branches: [main, 'feature/portfolio-production-hardening']
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,8 +17,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
       - run: python3 scripts/seo.py
       - run: python3 scripts/security.py
+      - run: python3 scripts/history-security.py
       - run: python3 scripts/validate-extras.py
       - run: node --check sw.js && node --check pwa.js
       - run: node --check portfolio.js && node --check theme.js && node --check cv-print.js
@@ -46,6 +48,10 @@ jobs:
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
           BROWSER=${{ matrix.browser }} node tests/browser.cjs
   lighthouse:
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [lighthouserc.json, lighthouserc.desktop.json]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -57,5 +63,5 @@ jobs:
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
           export CHROME_PATH="$(command -v google-chrome)"
-          npx lhci collect
-          npx lhci assert
+          npx lhci collect --config=${{ matrix.config }}
+          npx lhci assert --config=${{ matrix.config }}
