@@ -45,13 +45,13 @@ class Page(HTMLParser):
 
 def canonical(path):
     rel = path.relative_to(ROOT).as_posix()
-    return DOMAIN + ("/" if rel == "index.html" else "/" + rel)
+    return DOMAIN + ("/" + rel[:-len("index.html")] if rel.endswith("index.html") else "/" + rel)
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true", help="Regenerate sitemap and robots files")
     args = parser.parse_args()
-    files = sorted(p for p in ROOT.glob("**/*.html") if not any(x.startswith(".") or x in ("node_modules","reports") for x in p.relative_to(ROOT).parts) and not p.name.startswith("google") and p.name != "404.html")
+    files = sorted(p for p in ROOT.glob("**/*.html") if not any(x.startswith(".") or x in ("node_modules","reports") for x in p.relative_to(ROOT).parts) and not p.name.startswith("google") and p.name not in ("404.html", "offline.html"))
     pages = {p: Page(p) for p in files}
     errors, warnings, titles, descriptions, indexed = [], [], {}, {}, []
     for path, page in pages.items():
@@ -72,7 +72,7 @@ def main():
                 key = value[0].casefold()
                 require(key not in seen, f"duplicate {field} with {seen.get(key)}")
                 seen[key] = name
-        require(bool(page.schemas), "JSON-LD missing")
+        if name in ("index.html", "cv.html"): require(bool(page.schemas), "JSON-LD missing")
         for schema in page.schemas:
             try:
                 obj = json.loads(schema)

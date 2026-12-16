@@ -51,6 +51,24 @@ The site is hosted on GitHub Pages using the custom domain `balamuraleekrishna.i
 
 Professional projects and third-party media belong to their respective organisations and rights holders. This site does not distribute confidential employer source code. No blanket source or media licence is granted by this README.
 
-## SEO quality checks
+## Contact, feed and offline support
 
-Run `python3 scripts/seo.py --write` after adding or changing a public page, then `python3 scripts/seo.py`. GitHub Actions runs read-only validation on the checked-out code, external-link review, responsive/accessibility tests, and Lighthouse budgets. No deployment step is included in this workflow. See `SEO-CHANGELOG.md` for pending privacy, verification and production checks.
+- [Contact QR code](https://balamuraleekrishna.in/assets/contact-qr.svg) links to the public contact page; it contains no private contact data.
+- [RSS feed](https://balamuraleekrishna.in/rss.xml) lists the existing technical writing and learning resources. Update it when publishing new articles.
+- [Malayalam overview](https://balamuraleekrishna.in/ml/) provides localized professional overview, recruiter and contact pages. Full CV, articles and case studies remain in English.
+- The PWA uses a manifest, local icons and an allowlisted service worker. Offline access requires a successful first online visit. Family and memories pages are not cached. Increment the cache version when changing offline assets; never include confidential data. Installation support varies by browser.
+
+## Management links
+
+| Resource | Link |
+| --- | --- |
+| Production website | [Open website](https://balamuraleekrishna.in/) |
+| Consolidated implementation | [PR #10](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/pull/10) |
+| CI/CD | [GitHub Actions](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/actions) |
+| Repository security | [GitHub Security](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/security) |
+| Hosting settings | [GitHub Pages](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/settings/pages) |
+| Readiness checklist | [PRODUCTION-READINESS.md](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/blob/feature/portfolio-production-hardening/PRODUCTION-READINESS.md) |
+| Google indexing | [Search Console](https://search.google.com/search-console) |
+| Bing indexing | [Bing Webmaster Tools](https://www.bing.com/webmasters) |
+
+Search Console and Bing require owner sign-in, property verification and sitemap submission. These links do not establish that indexing or deployment has occurred.

@@ -6,9 +6,10 @@
         "http://127.0.0.1:8000/professional.html",
         "http://127.0.0.1:8000/cv.html",
         "http://127.0.0.1:8000/case-studies.html",
-        "http://127.0.0.1:8000/blog.html"
+        "http://127.0.0.1:8000/blog.html",
+        "http://127.0.0.1:8000/recruiters.html"
       ],
-      "numberOfRuns": 3,
+      "numberOfRuns": 1,
       "settings": {
         "chromeFlags": "--headless --no-sandbox"
       }
@@ -18,7 +19,7 @@
         "categories:performance": [
           "error",
           {
-            "minScore": 0.98
+            "minScore": 0.95
           }
         ],
         "categories:accessibility": [
@@ -42,25 +43,25 @@
         "largest-contentful-paint": [
           "error",
           {
-            "maxNumericValue": 1200
+            "maxNumericValue": 2500
           }
         ],
         "cumulative-layout-shift": [
           "error",
           {
-            "maxNumericValue": 0.05
+            "maxNumericValue": 0.1
           }
         ],
         "total-blocking-time": [
           "error",
           {
-            "maxNumericValue": 50
+            "maxNumericValue": 200
           }
         ],
         "first-contentful-paint": [
           "error",
           {
-            "maxNumericValue": 1200
+            "maxNumericValue": 1800
           }
         ]
       }

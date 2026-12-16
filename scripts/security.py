@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Fail on selected high-risk source patterns; not a complete vulnerability scan."""
+import re, pathlib, sys
+root = pathlib.Path(__file__).resolve().parents[1]
+patterns = {
+    "GitHub token": r"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b",
+    "private key": r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",
+    "AWS access key": r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b",
+    "Google API key": r"\bAIza[0-9A-Za-z_-]{35}\b",
+}
+dangerous = {
+    "unsafe DOM sink": r"\b(?:innerHTML|outerHTML)\s*=|insertAdjacentHTML\s*\(|document\.write\s*\(",
+    "dynamic execution": r"\b(?:eval|Function)\s*\(",
+}
+fail = False
+for path in [*root.glob("*.html"), *root.glob("ml/*.html"), *root.glob("*.js"), *root.glob("assets/*.svg")]:
+    text = path.read_text(encoding="utf-8")
+    for label, pattern in {**patterns, **(dangerous if path.suffix == ".js" else {})}.items():
+        if re.search(pattern, text):
+            print(f"{path.name}: {label} detected; inspect privately")
+            fail = True
+    if path.suffix == ".html" and not path.name.startswith("google"):
+        if not re.search(r"Content-Security-Policy", text, re.I):
+            print(f"{path.name}: missing meta CSP")
+            fail = True
+        if re.search(r'(?:src|href)\s*=\s*["\x27]javascript:', text, re.I):
+            print(f"{path.name}: unsafe URL scheme")
+            fail = True
+sys.exit(int(fail))
