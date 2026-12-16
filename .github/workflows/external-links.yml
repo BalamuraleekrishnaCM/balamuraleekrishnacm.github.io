@@ -1,4 +1,4 @@
-name: Public external link audit
+name: Public external-link review
 on:
   schedule:
     - cron: '17 2 * * 1'
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  external-links:
+  links:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
