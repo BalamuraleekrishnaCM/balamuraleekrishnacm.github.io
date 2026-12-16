@@ -29,3 +29,7 @@ Source changes are proposed on a non-deploying branch. Do not merge until CI is 
 | Bing indexing | [Bing Webmaster Tools](https://www.bing.com/webmasters) |
 
 Search Console and Bing require owner sign-in, property verification and sitemap submission. These links do not establish that indexing or deployment has occurred.
+
+## Reconciliation and additional quality gates
+
+PR #5's browser QA and PDF coverage are consolidated, with desktop Lighthouse added. PR #8's SEO work is represented; its external-link review script is retained in a weekly workflow. PR #7's old theme control is superseded by the existing button implementation. The alternative hero photo and palette are not imported into the security release to preserve the newer design and content. These are not verbatim merges of the old PRs. Performance gates retain their 95% and 200 ms thresholds; three measurements and median performance assertions reduce single-run noise. The new history scanner is heuristic, excludes binary and >5 MB blobs, and does not constitute a comprehensive secret scan. Production monitoring also checks the resume downloads and genuine missing-route status.
