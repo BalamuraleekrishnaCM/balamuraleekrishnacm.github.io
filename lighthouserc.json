@@ -9,7 +9,7 @@
         "http://127.0.0.1:8000/blog.html",
         "http://127.0.0.1:8000/recruiters.html"
       ],
-      "numberOfRuns": 1,
+      "numberOfRuns": 3,
       "settings": {
         "chromeFlags": "--headless --no-sandbox"
       }
@@ -19,7 +19,8 @@
         "categories:performance": [
           "error",
           {
-            "minScore": 0.95
+            "minScore": 0.95,
+            "aggregationMethod": "median"
           }
         ],
         "categories:accessibility": [
@@ -43,7 +44,8 @@
         "largest-contentful-paint": [
           "error",
           {
-            "maxNumericValue": 2500
+            "maxNumericValue": 2500,
+            "aggregationMethod": "median"
           }
         ],
         "cumulative-layout-shift": [
@@ -55,13 +57,15 @@
         "total-blocking-time": [
           "error",
           {
-            "maxNumericValue": 200
+            "maxNumericValue": 200,
+            "aggregationMethod": "median"
           }
         ],
         "first-contentful-paint": [
           "error",
           {
-            "maxNumericValue": 1800
+            "maxNumericValue": 1800,
+            "aggregationMethod": "median"
           }
         ]
       }
