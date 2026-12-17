@@ -3,6 +3,12 @@
 import re, pathlib, sys
 root = pathlib.Path(__file__).resolve().parents[1]
 patterns = {
+    "Slack token": r"\bxox[baprs]-[A-Za-z0-9-]{20,}\b",
+    "Stripe secret": r"\b(?:sk|rk)_live_[A-Za-z0-9]{16,}\b",
+    "npm token": r"\bnpm_[A-Za-z0-9]{30,}\b",
+    "OpenAI secret": r"\bsk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{32,}\b",
+    "Hugging Face token": r"\bhf_[A-Za-z0-9]{30,}\b",
+    "GitLab token": r"\bglpat-[A-Za-z0-9_-]{20,}\b",
     "GitHub token": r"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b",
     "private key": r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",
     "AWS access key": r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b",

@@ -35,7 +35,7 @@ My independent projects include software, XR tools, apps, games and experiments.
 
 ## Local preview
 
-No frontend framework or package installation is required. Clone the repository and start a local static server:
+No frontend framework or package installation is required for the site itself. CI tooling is pinned separately in `.github/qa/package-lock.json`. Clone the repository and start a local static server:
 
 ```sh
 git clone https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io.git
@@ -67,8 +67,16 @@ Professional projects and third-party media belong to their respective organisat
 | CI/CD | [GitHub Actions](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/actions) |
 | Repository security | [GitHub Security](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/security) |
 | Hosting settings | [GitHub Pages](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/settings/pages) |
-| Readiness checklist | [PRODUCTION-READINESS.md](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/blob/feature/portfolio-production-hardening/PRODUCTION-READINESS.md) |
+| Readiness checklist | [PRODUCTION-READINESS.md](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/blob/main/PRODUCTION-READINESS.md) |
 | Google indexing | [Search Console](https://search.google.com/search-console) |
 | Bing indexing | [Bing Webmaster Tools](https://www.bing.com/webmasters) |
 
 Search Console and Bing require owner sign-in, property verification and sitemap submission. These links do not establish that indexing or deployment has occurred.
+
+
+## Release and rollback
+
+- Make changes on a short-lived branch; open a PR and require the static, browser and Lighthouse jobs to pass before merging into `main`.
+- After merging, check the Pages deployment and run the production-monitor and external-links workflows against `main`. Confirm the live site and the expected release commit.
+- If a regression is confirmed, create a revert PR for the offending commit, rerun CI, merge and verify the deployment. Avoid force-pushing or disabling protection. Preserve the prior release tag as a reference.
+- Scheduled domain/TLS and external-link workflows complement CI; inspect failed or inconclusive runs, and enable GitHub failure notifications for the maintainer.

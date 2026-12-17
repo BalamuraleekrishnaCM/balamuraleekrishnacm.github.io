@@ -18,6 +18,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - run: npm audit --prefix .github/qa --package-lock-only --audit-level=moderate
       - run: python3 scripts/seo.py
       - run: python3 scripts/security.py
       - run: python3 scripts/history-security.py
@@ -41,12 +42,12 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: npm install --no-save --package-lock=false playwright@1.66.0 @axe-core/playwright@4.14.1
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm ci --prefix .github/qa --ignore-scripts
+      - run: .github/qa/node_modules/.bin/playwright install --with-deps ${{ matrix.browser }}
       - run: |
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
-          BROWSER=${{ matrix.browser }} node tests/browser.cjs
+          NODE_PATH="$PWD/.github/qa/node_modules" BROWSER=${{ matrix.browser }} node tests/browser.cjs
   lighthouse:
     strategy:
       fail-fast: false
@@ -58,10 +59,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: npm install --no-save --package-lock=false @lhci/cli@0.16.1
+      - run: npm ci --prefix .github/qa --ignore-scripts
       - run: |
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
           export CHROME_PATH="$(command -v google-chrome)"
-          npx lhci collect --config=${{ matrix.config }}
-          npx lhci assert --config=${{ matrix.config }}
+          .github/qa/node_modules/.bin/lhci collect --config=${{ matrix.config }}
+          .github/qa/node_modules/.bin/lhci assert --config=${{ matrix.config }}
