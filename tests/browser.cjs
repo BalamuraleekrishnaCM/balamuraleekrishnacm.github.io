@@ -7,14 +7,17 @@ const { AxeBuilder } = require('@axe-core/playwright');
   const paths = fs.readdirSync('.').filter(p => p.endsWith('.html') && !p.startsWith('google') && !['404.html','offline.html'].includes(p)).map(p => p === 'index.html' ? '/' : '/' + p);
   paths.push('/ml/', '/ml/contact.html', '/ml/recruiters.html');
   const problems = [];
+  const viewports = [{width:320,height:568},{width:390,height:844},{width:768,height:1024},{width:1440,height:900},{width:2560,height:1440}];
   try {
-    for (const viewport of [{width:390,height:844},{width:768,height:1024},{width:1440,height:900},{width:2560,height:1440}]) {
+    for (const viewport of viewports) {
       const context = await browser.newContext({viewport});
       const page = await context.newPage();
       for (const path of paths) {
         const errors = [];
         const onError = err => errors.push(err.message);
-        page.on('pageerror',onError);
+        const onResponse = response => { if (response.url().startsWith('http://127.0.0.1:8000/') && response.status() >= 400) errors.push('HTTP '+response.status()+' '+new URL(response.url()).pathname); };
+        const onFailed = request => { if (request.url().startsWith('http://127.0.0.1:8000/') && !/ABORT|CANCEL/i.test(request.failure()?.errorText || '')) errors.push('Network '+new URL(request.url()).pathname); };
+        page.on('pageerror',onError); page.on('response',onResponse); page.on('requestfailed',onFailed);
         try {
           const response = await page.goto('http://127.0.0.1:8000'+path,{waitUntil:'domcontentloaded'});
           if (!response || response.status() !== 200) problems.push([path,viewport.width,'HTTP status',response?.status()]);
@@ -25,7 +28,7 @@ const { AxeBuilder } = require('@axe-core/playwright');
           for (const v of axe.violations) problems.push([path,viewport.width,'accessibility',v.id,v.impact,v.nodes.map(n=>n.target)]);
           if (errors.length) problems.push([path,viewport.width,'JavaScript',errors]);
         } catch (err) { problems.push([path,viewport.width,'test error',String(err)]); }
-        finally { page.off('pageerror',onError); }
+        finally { page.off('pageerror',onError); page.off('response',onResponse); page.off('requestfailed',onFailed); }
       }
       await context.close();
     }
@@ -42,11 +45,26 @@ const { AxeBuilder } = require('@axe-core/playwright');
     await page.locator('[data-filter="medical"]').press('Enter');
     if (await page.locator('#farmville-2').isVisible()) problems.push(['project category filter']);
     await page.locator('[data-filter="all"]').click();
-    await page.locator('[data-theme-buttons] button[value="dark"]').click();
-    await page.reload();
-    if (await page.locator('html').getAttribute('data-theme') !== 'dark') problems.push(['theme persistence']);
+    const themeRoot = page.locator('html');
+    for (const mode of ['dark','light','system']) {
+      const button = page.locator('[data-theme-buttons] button[value="'+mode+'"]');
+      await button.click();
+      await page.reload();
+      if (await themeRoot.getAttribute('data-theme') !== (mode === 'system' ? null : mode)) problems.push(['theme persistence',mode]);
+      if (await button.getAttribute('aria-pressed') !== 'true') problems.push(['theme selected state',mode]);
+      if (mode !== 'system' && await themeRoot.evaluate(el => getComputedStyle(el).colorScheme) !== mode) problems.push(['theme color scheme',mode]);
+    }
+    const systemBackgrounds = [];
+    for (const colorScheme of ['light','dark']) {
+      await page.emulateMedia({colorScheme});
+      systemBackgrounds.push(await themeRoot.evaluate(el => getComputedStyle(el).backgroundColor));
+    }
+    if (systemBackgrounds[0] === systemBackgrounds[1]) problems.push(['system theme appearance']);
+    await page.emulateMedia({colorScheme:'light'});
     const response = await page.request.get('http://127.0.0.1:8000/assets/Balamuraleekrishna-CM-Resume.pdf');
     if (!response.ok() || !(await response.body()).subarray(0,5).equals(Buffer.from('%PDF-'))) problems.push(['resume PDF']);
+    const card = await page.request.get('http://127.0.0.1:8000/assets/contact.vcf');
+    if (!card.ok() || !/^BEGIN:VCARD\s+VERSION:3\.0[\s\S]*?URL:https:\/\/balamuraleekrishna\.in\/\s+END:VCARD\s*$/.test(await card.text())) problems.push(['contact vCard format']);
     await page.addInitScript(() => { window.print = () => document.documentElement.dataset.printInvoked = 'true'; });
     await page.goto('http://127.0.0.1:8000/cv.html');
     await page.locator('#print-cv').click();
@@ -63,12 +81,16 @@ const { AxeBuilder } = require('@axe-core/playwright');
     if ((process.env.BROWSER || 'chromium') === 'chromium') {
       const offlineContext = await browser.newContext({serviceWorkers:'allow'});
       const offlinePage = await offlineContext.newPage();
+      await offlinePage.goto('http://127.0.0.1:8000/offline.html');
+      await offlinePage.evaluate(async () => { await caches.open('portfolio-public-obsolete-test'); await caches.open('unrelated-test-cache'); });
       await offlinePage.goto('http://127.0.0.1:8000/');
       await offlinePage.evaluate(async () => {
         await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(new Error('PWA installation timeout')),30000))]);
       });
       await offlinePage.reload();
       await offlinePage.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+      const cacheKeys = await offlinePage.evaluate(() => caches.keys());
+      if (cacheKeys.includes('portfolio-public-obsolete-test') || !cacheKeys.includes('unrelated-test-cache')) problems.push(['PWA cache invalidation']);
       const cached = await offlinePage.evaluate(async () => {
         const keys = await caches.keys();
         const cache = await caches.open(keys.find(key => key.startsWith('portfolio-public-')));
@@ -86,7 +108,7 @@ const { AxeBuilder } = require('@axe-core/playwright');
     }
   } finally { await browser.close(); }
   fs.mkdirSync('reports',{recursive:true});
-  fs.writeFileSync('reports/browser.json',JSON.stringify({pages:paths.length,viewports:4,problems},null,2));
+  fs.writeFileSync('reports/browser.json',JSON.stringify({pages:paths.length,viewports:viewports.length,problems},null,2));
   console.log(JSON.stringify(problems,null,2));
   if(problems.length) process.exitCode=1;
 })().catch(err=>{console.error(err);process.exitCode=1});
