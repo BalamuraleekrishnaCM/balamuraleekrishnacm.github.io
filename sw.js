@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'portfolio-public-v2';
+const CACHE = 'portfolio-public-v3';
 const PAGES = new Set(["/","/index.html","/cv.html","/recruiters.html","/professional.html","/case-studies.html","/exarms.html","/contact.html","/blog.html","/ml/","/ml/index.html","/ml/recruiters.html","/ml/contact.html"]);
 const ASSETS = new Set(["/style.css","/theme.js","/contact.js","/portfolio.js","/cv-print.js","/pwa.js","/manifest.webmanifest","/assets/favicon.svg","/assets/icon-192.png","/assets/icon-512.png","/assets/contact-qr.svg","/assets/medical.svg","/assets/games.svg","/assets/education.svg","/assets/other.svg","/assets/training.svg","/assets/xr-headset.svg","/assets/social-card.png","/assets/contact.vcf","/assets/Balamuraleekrishna-CM-Resume.pdf","/assets/balamuraleekrishna-cm-resume.txt"]);
 const OFFLINE = '/offline.html';

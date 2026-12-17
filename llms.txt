@@ -7,7 +7,7 @@ The portfolio documents individual contributions to professional projects and in
 ## Portfolio pages
 
 - [Home](https://balamuraleekrishna.in/): Selected projects, career, engineering expertise and public demonstrations.
-- [Professional résumé](https://balamuraleekrishna.in/cv.html): Experience, skills and education.
+- [Professional resume](https://balamuraleekrishna.in/cv.html): Experience, skills and education.
 - [Project case studies](https://balamuraleekrishna.in/case-studies.html): Projects grouped by employer and independent work.
 - [EXARMS case study](https://balamuraleekrishna.in/exarms.html): Contributions to XR Horizon's mixed reality surgical visualization platform.
 - [Carpevion projects](https://balamuraleekrishna.in/#products): Independent software, XR, games and technology projects.

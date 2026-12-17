@@ -464,3 +464,46 @@ html[lang=ml] body { line-height:1.9; }
 :root[data-text=large] {font-size:112.5%;}
 :root[data-motion=reduced] *, :root[data-motion=reduced] *::before,:root[data-motion=reduced] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;}
 @media print {.accessibility-settings,.contact-form {display:none!important;}}
+
+
+/* Responsive spacing refinement: preserve existing theme and content. */
+@media screen {
+ .shell { width:min(100% - clamp(2rem,5vw,4rem),80rem); }
+ .topbar-inner { min-height:4.25rem; gap:.65rem 1rem; }
+ .topbar nav { gap:.25rem clamp(.5rem,.85vw,.85rem); }
+ .topbar nav a { font-size:.82rem; }
+ .page-actions { flex-shrink:0; }
+ .hero { grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:clamp(1.5rem,3.5vw,3rem); padding-block:clamp(2rem,4vw,3.75rem); }
+ .hero h1 { font-size:clamp(1.8rem,3.2vw,3.25rem); line-height:1.15; letter-spacing:-.045em; margin-block:.6rem .65rem; }
+ .hero h1 em { white-space:nowrap; }
+ .hero .profile-role { margin-bottom:.65rem; }
+ .hero-copy > p:not(.eyebrow):not(.profile-role):not(.hero-index) { line-height:1.6; max-width:38rem; }
+ .hero-actions { margin-top:1rem; }
+ .hero-copy > .hero-index { margin-top:.75rem; line-height:1.5; }
+ .social-bar { margin-top:.9rem; }
+ .hero-art { width:100%; max-width:32rem; justify-self:end; }
+ .hero-art-heading { padding:.7rem 1rem; }
+ .hero-caption { padding:.8rem 1rem; }
+ .expertise { margin-bottom:2rem; }
+ .expertise > div { padding:1rem; }
+ .content-section { padding-block:clamp(2rem,4vw,3.5rem); }
+}
+@media screen and (max-width:78rem) {
+ .topbar-inner { flex-wrap:wrap; }
+ .topbar nav { order:2; width:100%; }
+ html { scroll-padding-top:10rem; }
+}
+@media screen and (max-width:48rem) {
+ html { scroll-padding-top:1rem; }
+ .hero { grid-template-columns:minmax(0,1fr); padding-block:1.75rem 2rem; gap:1.5rem; }
+ .hero h1 { font-size:clamp(1.7rem,6.5vw,2.8rem); }
+ .hero-art { max-width:none; justify-self:stretch; }
+ .topbar nav { gap:.15rem .85rem; }
+ .topbar nav a { min-height:2.75rem; }
+}
+@media screen and (max-width:35rem) {
+ .topbar-inner { gap:.4rem; }
+ .page-actions { flex-shrink:1; }
+ .expertise > div { padding:.8rem; }
+ .hero-index { gap:.35rem; }
+}
