@@ -440,3 +440,10 @@ html[lang=ml] body { line-height:1.9; }
 .theme-buttons[hidden] { display: inline-flex !important; visibility: hidden; }
 .theme-buttons button { font-weight: 700; }
 @media print { .theme-buttons[hidden] { display: none !important; } }
+
+/* Page-specific editorial surfaces retained from the redesign branch. */
+.case-studies-intro { background:var(--surface); border-radius:var(--radius); padding:clamp(1.25rem,4vw,3rem); }
+.case-studies-intro nav a { overflow-wrap:anywhere; }
+.profile-link[aria-current="page"] { color:var(--ink); background:var(--surface); }
+.resume-page .public-profile > header { background:var(--surface); border-radius:var(--radius); padding:clamp(1.25rem,4vw,3rem); }
+@media print { .resume-page .public-profile > header { background:transparent; padding:0; } }
