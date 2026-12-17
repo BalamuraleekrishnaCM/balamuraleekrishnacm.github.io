@@ -1,0 +1,1 @@
+{"name":"portfolio-ci-audit","version":"1.0.0","private":true,"devDependencies":{"@axe-core/playwright":"4.14.1","@lhci/cli":"0.17.0","playwright":"1.66.0"}}

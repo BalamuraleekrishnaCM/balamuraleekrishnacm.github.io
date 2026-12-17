@@ -4,6 +4,12 @@ import re
 import subprocess
 import sys
 patterns = {
+    "Slack token": rb"\bxox[baprs]-[A-Za-z0-9-]{20,}\b",
+    "Stripe secret": rb"\b(?:sk|rk)_live_[A-Za-z0-9]{16,}\b",
+    "npm token": rb"\bnpm_[A-Za-z0-9]{30,}\b",
+    "OpenAI secret": rb"\bsk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{32,}\b",
+    "Hugging Face token": rb"\bhf_[A-Za-z0-9]{30,}\b",
+    "GitLab token": rb"\bglpat-[A-Za-z0-9_-]{20,}\b",
     "GitHub token": rb"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b",
     "private key": rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",
     "AWS access key": rb"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b",

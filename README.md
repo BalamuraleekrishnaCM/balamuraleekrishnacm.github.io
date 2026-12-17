@@ -35,7 +35,7 @@ My independent projects include software, XR tools, apps, games and experiments.
 
 ## Local preview
 
-No frontend framework or package installation is required. Clone the repository and start a local static server:
+No frontend framework or package installation is required for the site itself. CI tooling is pinned separately in `.github/qa/package-lock.json`. Clone the repository and start a local static server:
 
 ```sh
 git clone https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io.git

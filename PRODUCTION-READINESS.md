@@ -43,3 +43,22 @@ PRs #5, #7, #8 and #11 are merged. The first post-consolidation main commit is `
 - [External links](https://github.com/BalamuraleekrishnaCM/balamuraleekrishnacm.github.io/actions/runs/49971141553): 48 checked, zero missing and zero inconclusive. This excludes noindex personal routes by design.
 - Family and memories are publicly reachable despite noindex; owner consent and privacy review remain required.
 - Lighthouse gates are performance >=95, accessibility and SEO 100, best practices >=96; do not describe the threshold as an actual measured score.
+
+CI-only dependency tooling is locked for repeatable installs, with npm audit at moderate-or-higher severity and weekly npm/Actions Dependabot configuration. The static website has no application package dependencies.
+
+
+### Legacy branch reconciliation
+
+The following legacy changes were reviewed against the current portfolio before preserving their commit history. This reconciliation intentionally uses the tested current tree rather than restoring obsolete versions of pages or exposing removed project links.
+
+| Legacy branch | Decision |
+| --- | --- |
+| codex/contact-links | Public contact hub and social links retained; CV links to dedicated contact page. |
+| codex/portfolio-audit-fixes | Print action and accessible repository links retained in current implementation; current project catalogue takes precedence. |
+| codex/resume-spelling | Restore preferred résumé spelling in visible copy and descriptions, preserving URLs and file names. |
+| feature/portfolio-production-hardening | Desktop Lighthouse, median performance, history scan, external link and production-monitor gates retained and extended. |
+| fix/portfolio-audit-followup | Canonical Carpevion website and 44px mobile tap targets retained. |
+| fix/portfolio-theme-switch | Accessible light/dark/system controls retained in updated button and select implementations. |
+| portfolio-recruiter-resume-search | Recruiter landing, 404, favicon, searchable projects and one-page PDF retained; newer SEO, privacy and résumé content take precedence. |
+
+Historical branch tips are preserved as ancestors in the reconciliation commit; no file is blindly copied from an old branch. Delete legacy branch refs only after confirming ancestry in main. The separate release-validation pull request must pass all existing CI gates before merge.
