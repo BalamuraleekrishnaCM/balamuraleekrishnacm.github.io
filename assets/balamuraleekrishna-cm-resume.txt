@@ -31,3 +31,5 @@ WebRTC, WebSockets, Mirror, Photon, Meta Quest, Android, Windows, GitHub Actions
 EDUCATION
 B.Tech., Electronics and Communication Engineering
 Sree Narayana Gurukulam College of Engineering
+LANGUAGES KNOWN
+English, Hindi, Malayalam, Tamil, Kannada
