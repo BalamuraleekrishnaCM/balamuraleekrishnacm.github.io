@@ -447,3 +447,20 @@ html[lang=ml] body { line-height:1.9; }
 .profile-link[aria-current="page"] { color:var(--ink); background:var(--surface); }
 .resume-page .public-profile > header { background:var(--surface); border-radius:var(--radius); padding:clamp(1.25rem,4vw,3rem); }
 @media print { .resume-page .public-profile > header { background:transparent; padding:0; } }
+
+/* Accessible contact and display preferences */
+.contact-form {display:grid;gap:1rem;max-width:42rem;margin-top:1rem;}
+.contact-form label,.accessibility-settings label {display:grid;gap:.35rem;font-weight:600;min-width:0;}
+.contact-form input,.contact-form textarea,.accessibility-settings select {font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--muted);border-radius:.5rem;padding:.65rem;max-width:100%;min-width:0;}
+.contact-form input:focus-visible,.contact-form textarea:focus-visible,.accessibility-settings select:focus-visible {outline:3px solid var(--green);outline-offset:3px;}
+.contact-form textarea {resize:vertical;}
+.public-profile a {overflow-wrap:anywhere;}
+.accessibility-settings {width:min(100% - 3rem,76rem);margin:1rem auto;padding:1rem;border:1px solid var(--line);border-radius:.75rem;background:var(--panel);}
+.accessibility-settings summary {cursor:pointer;font-weight:700;}
+.accessibility-settings label {margin-top:.75rem;max-width:24rem;}
+:root[data-contrast=high] {--bg:light-dark(#fff,#000);--panel:var(--bg);--surface:var(--bg);--ink:light-dark(#000,#fff);--muted:var(--ink);--line:var(--ink);--green:light-dark(#003c88,#b5dcff);}
+:root[data-contrast=color-safe] {--green:light-dark(#004b87,#a8d8ff);--blue:var(--green);--violet:var(--green);--gold:light-dark(#754500,#ffcf80);--rose:var(--gold);}
+:root[data-contrast=color-safe] a,:root[data-contrast=high] a {text-decoration:underline;}
+:root[data-text=large] {font-size:112.5%;}
+:root[data-motion=reduced] *, :root[data-motion=reduced] *::before,:root[data-motion=reduced] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+@media print {.accessibility-settings,.contact-form {display:none!important;}}
