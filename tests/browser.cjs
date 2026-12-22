@@ -7,7 +7,7 @@ const { AxeBuilder } = require('@axe-core/playwright');
   const paths = fs.readdirSync('.').filter(p => p.endsWith('.html') && !p.startsWith('google') && !['404.html','offline.html'].includes(p)).map(p => p === 'index.html' ? '/' : '/' + p);
   paths.push('/ml/', '/ml/contact.html', '/ml/recruiters.html');
   const problems = [];
-  const viewports = [{width:320,height:568},{width:390,height:844},{width:768,height:1024},{width:1440,height:900},{width:2560,height:1440}];
+  const viewports = [{width:320,height:568},{width:390,height:844},{width:768,height:1024},{width:1024,height:768},{width:1280,height:720},{width:1440,height:900},{width:1920,height:1080},{width:2560,height:1440},{width:3840,height:2160}];
   try {
     for (const viewport of viewports) {
       const context = await browser.newContext({viewport});
@@ -24,6 +24,15 @@ const { AxeBuilder } = require('@axe-core/playwright');
           if (await page.locator('h1').count() !== 1) problems.push([path,viewport.width,'H1 count']);
           const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2);
           if (overflow) problems.push([path,viewport.width,'horizontal overflow']);
+          if (path === '/') {
+            const heading = await page.locator('#name').evaluate(el => {
+              const range = document.createRange(); range.selectNodeContents(el);
+              const rects = Array.from(range.getClientRects()).filter(r => r.width > 0 && r.height > 0);
+              const box = el.getBoundingClientRect();
+              return { height: Math.max(...rects.map(r=>r.bottom))-Math.min(...rects.map(r=>r.top)), lineHeight:parseFloat(getComputedStyle(el).lineHeight), clipped: rects.some(r => r.right > box.right + 2 || r.left < box.left - 2) };
+            });
+            if (heading.clipped || heading.height > heading.lineHeight * 1.5) problems.push([path,viewport.width,'hero name alignment',heading]);
+          }
           const axe = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
           for (const v of axe.violations) problems.push([path,viewport.width,'accessibility',v.id,v.impact,v.nodes.map(n=>n.target)]);
           if (errors.length) problems.push([path,viewport.width,'JavaScript',errors]);
