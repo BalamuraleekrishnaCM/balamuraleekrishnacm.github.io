@@ -513,3 +513,28 @@ html[lang=ml] body { line-height:1.9; }
  .hero-copy { container-type:inline-size; }
  .hero h1 { font-size:clamp(1rem,6.8cqi,3.25rem); white-space:nowrap; overflow-wrap:normal; }
 }
+
+/* Universal layout: progressive enhancement and readable fallback colors. */
+@supports not (color: light-dark(white, black)) {
+ :root { --bg:#f7f8fa; --panel:#fff; --surface:#eef2f6; --ink:#172333; --muted:#526174; --line:#dce2e9; --green:#175b79; --blue:#1c6595; --violet:#6551a0; --gold:#875c21; --rose:#96486c; --shadow:0 12px 36px #182c4410; }
+ @media (prefers-color-scheme:dark) { :root:not([data-theme=light]) { --bg:#10151e; --panel:#171e2a; --surface:#202a38; --ink:#f0f4fa; --muted:#b7c3d3; --line:#344154; --green:#8ed5f0; --blue:#8fd6ff; --violet:#c5b4ff; --gold:#f2c987; --rose:#f4aacb; } }
+ :root[data-theme=dark] { --bg:#10151e; --panel:#171e2a; --surface:#202a38; --ink:#f0f4fa; --muted:#b7c3d3; --line:#344154; --green:#8ed5f0; --blue:#8fd6ff; --violet:#c5b4ff; --gold:#f2c987; --rose:#f4aacb; }
+}
+@media screen {
+ .shell { width:calc(100% - 2rem); max-width:80rem; }
+ .topbar-inner { flex-wrap:wrap; gap:.5rem 1rem; }
+ .topbar nav { flex:1 1 auto; justify-content:center; }
+ .topbar nav a { min-height:44px; display:inline-flex; align-items:center; }
+ .hero { align-items:start; gap:2rem; padding-block:3rem; }
+ .hero h1 { font-size:clamp(1rem,3vw,3rem); }
+ @supports (font-size:1cqi) { .hero h1 { font-size:clamp(1rem,6.8cqi,3rem); } }
+ .hero-art { align-self:center; }
+ .button,.social-bar a { min-height:44px; }
+ .content-section { padding-block:2.5rem; }
+ .section-title { margin-bottom:1.25rem; }
+ .project-grid,.online-grid,.skill-grid,.demo-grid { gap:1rem; }
+ .footer { align-items:flex-start; }
+}
+@media screen and (max-width:78rem) { .topbar { position:static; } html { scroll-padding-top:1rem; } .topbar nav { flex-basis:100%; justify-content:flex-start; } }
+@media screen and (max-width:48rem) { .hero { padding-block:1.75rem; gap:1.5rem; } .hero h1 { font-size:clamp(1rem,5.8vw,2.75rem); } @supports (font-size:1cqi) { .hero h1 { font-size:clamp(1rem,6.8cqi,2.75rem); } } .content-section { padding-block:2rem; } }
+@media screen and (max-width:35rem) { .brand { white-space:normal; } .page-actions { max-width:100%; } .hero h1 { white-space:normal; overflow-wrap:anywhere; } @supports (font-size:1cqi) { .hero h1 { white-space:nowrap; } } :root[data-text=large] .hero h1 { white-space:normal; } }
