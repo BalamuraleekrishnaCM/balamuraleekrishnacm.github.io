@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fail on selected high-risk source patterns; not a complete vulnerability scan."""
-import re, pathlib, sys
+import re, pathlib, subprocess, sys
 root = pathlib.Path(__file__).resolve().parents[1]
 patterns = {
     "Slack token": r"\bxox[baprs]-[A-Za-z0-9-]{20,}\b",
@@ -19,6 +19,15 @@ dangerous = {
     "dynamic execution": r"\b(?:eval|Function)\s*\(",
 }
 fail = False
+# Scan the entire tracked tree, not just HTML and JavaScript. Splitting the
+# scheme and host avoids introducing the very insecure URL this check rejects.
+insecure = b"http://" + b"balamuraleekrishna.in"
+tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).split(b"\0")
+for name in filter(None, tracked):
+    path = root / name.decode("utf-8")
+    if path.is_file() and insecure in path.read_bytes().lower():
+        print(f"{path.relative_to(root)}: insecure same-origin URL")
+        fail = True
 for path in [*root.glob("*.html"), *root.glob("ml/*.html"), *root.glob("*.js"), *root.glob("assets/*.svg")]:
     text = path.read_text(encoding="utf-8")
     for label, pattern in {**patterns, **(dangerous if path.suffix == ".js" else {})}.items():
