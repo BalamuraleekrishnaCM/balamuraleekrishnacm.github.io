@@ -9,12 +9,19 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://balamuraleekrishna.in"
+INTENTIONAL_NOINDEX = {"family.html", "memories.html", "404.html", "offline.html"}
+LANGUAGE_PAIRS = (
+    ("index.html", "ml/index.html"),
+    ("contact.html", "ml/contact.html"),
+    ("recruiters.html", "ml/recruiters.html"),
+)
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__(convert_charrefs=True)
         self.path = path
         self.meta, self.canonical, self.links, self.ids, self.images = {}, [], [], set(), []
         self.titles, self.h1, self.schemas, self.main = [], 0, [], 0
+        self.alternates = []
         self.in_title = self.in_json = False
         self.buffer = ""
         self.lang = ""
@@ -32,6 +39,8 @@ class Page(HTMLParser):
             key = a.get("name") or a.get("property")
             if key: self.meta.setdefault(key.lower(), []).append(a.get("content", ""))
         if tag == "link" and a.get("rel") == "canonical": self.canonical.append(a.get("href"))
+        if tag == "link" and a.get("rel") == "alternate" and a.get("hreflang"):
+            self.alternates.append((a["hreflang"], a.get("href")))
         if tag in ("a", "link") and a.get("href"): self.links.append(a["href"])
         if tag in ("img", "script", "source") and a.get("src"): self.links.append(a["src"])
         if tag == "img": self.images.append(a)
@@ -54,6 +63,20 @@ def main():
     files = sorted(p for p in ROOT.glob("**/*.html") if not any(x.startswith(".") or x in ("node_modules","reports") for x in p.relative_to(ROOT).parts) and not p.name.startswith("google") and p.name not in ("404.html", "offline.html"))
     pages = {p: Page(p) for p in files}
     errors, warnings, titles, descriptions, indexed = [], [], {}, {}, []
+    for name in ("404.html", "offline.html"):
+        path = ROOT / name
+        page = Page(path)
+        if page.canonical != [canonical(path)]:
+            errors.append(f"{name}: canonical missing, duplicated or incorrect")
+        if "noindex" not in ",".join(page.meta.get("robots", [])).lower():
+            errors.append(f"{name}: utility page must remain noindex")
+    for en, ml in LANGUAGE_PAIRS:
+        expected = [("en", canonical(ROOT / en)), ("ml", canonical(ROOT / ml)),
+                    ("x-default", canonical(ROOT / en))]
+        for name in (en, ml):
+            page = pages.get(ROOT / name)
+            if not page or sorted(page.alternates) != sorted(expected):
+                errors.append(f"{name}: missing or incorrect reciprocal hreflang alternates")
     for path, page in pages.items():
         name = path.relative_to(ROOT).as_posix()
         def require(ok, message):
@@ -85,7 +108,10 @@ def main():
             for image in page.meta.get(key, []):
                 parts = urlsplit(image)
                 require(parts.scheme == "https" and parts.netloc == urlsplit(DOMAIN).netloc and (ROOT / parts.path.lstrip("/")).is_file(), f"{key} missing local image")
-        if "noindex" not in ",".join(page.meta.get("robots",[])).lower(): indexed.append(expected)
+        robots = ",".join(page.meta.get("robots", [])).lower()
+        require("nofollow" not in robots, "unexpected nofollow directive")
+        require(("noindex" in robots) == (name in INTENTIONAL_NOINDEX), "unexpected indexing policy")
+        if "noindex" not in robots: indexed.append(expected)
         for href in page.links:
             target = urlsplit(urljoin(expected, href))
             if target.scheme not in ("http","https") or target.netloc != urlsplit(DOMAIN).netloc: continue
