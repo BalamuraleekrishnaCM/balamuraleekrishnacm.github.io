@@ -8,18 +8,17 @@ mixed reality, industrial training, immersive education and games. Hands-on XR
 development, headset testing, build delivery and technical coordination.
 EXPERIENCE
 Unity Developer | XR Horizon | Aug 2025 - present
-EXARMS mixed reality surgical visualization team contribution; headset testing
-and product demonstrations.
+Medical XR development, testing and technical coordination.
 Independent Unity / XR Developer | Jan - Jul 2025
 Freelance Unity development and XR prototyping.
 Senior Engineer, Software Systems | Travancore Analytics | Jul 2023 - Aug 2024
 Developed Unity features for VR training and simulation.
 Unity Developer, AR/VR | Vidwath Innovative Solutions | Nov 2022 - Jul 2023
-Teacher-student interactions and multiplayer VR classroom features.
+Immersive education and multiplayer VR development.
 Associate Technical Artist | Agni Interactive | Aug 2021 - Nov 2022
-Asset optimization and game production support: FarmVille 2 and GSN Slots.
+Technical art, asset optimization and game production support.
 Software Developer | Safecare Technology | Nov 2018 - Mar 2019
-Java and web application development for a doctor-booking system.
+Java and web application development.
 Unity Game Developer | Thivra Info Solutions | Aug 2017 - Mar 2018
 Educational game development.
 IT Manager / Junior Software Developer | Palmjazz | Jul 2016 - Jan 2017
