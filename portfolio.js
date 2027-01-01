@@ -1,33 +1,5 @@
 (() => {
   'use strict';
-  // Upgrade existing thumbnail links to buttons; without JavaScript the links
-  // still open YouTube directly. No embedded player is requested until activation.
-  document.querySelectorAll('a.video-preview').forEach(preview => {
-    const watch = new URL(preview.href);
-    const id = watch.searchParams.get('v');
-    const title = preview.closest('.demo')?.querySelector('h3')?.textContent.trim();
-    if (watch.origin !== 'https://www.youtube.com' || watch.pathname !== '/watch' ||
-        !id || !/^[A-Za-z0-9_-]{11}$/.test(id) || !title) return;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = preview.className;
-    button.setAttribute('aria-label', 'Play ' + title + ' (YouTube)');
-    button.append(...preview.childNodes);
-    preview.replaceWith(button);
-    button.addEventListener('click', () => {
-      const player = document.createElement('iframe');
-      player.className = 'video-player';
-      player.title = title + ' — YouTube player';
-      player.tabIndex = 0;
-      player.referrerPolicy = 'strict-origin-when-cross-origin';
-      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      player.allowFullscreen = true;
-      player.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
-      button.replaceWith(player);
-      player.focus({ preventScroll: true });
-    }, { once: true });
-  });
-
   const filters = document.querySelector('.filters');
   const search = document.querySelector('#project-search');
   const controls = document.querySelector('#project-search-controls');
@@ -36,7 +8,7 @@
   const empty = document.querySelector('#project-no-results');
   if (!filters || !search || !controls || !clear || !status || !empty) return;
   const buttons = [...filters.querySelectorAll('[data-filter]')];
-  const sections = [...document.querySelectorAll('#projects, #products, #career-projects')];
+  const sections = [...document.querySelectorAll('#projects')];
   const cards = [...document.querySelectorAll('#projects [data-category], #products .online-card, #career-projects .online-card')];
   const categories = card => {
     const list = (card.dataset.category || '').split(/\s+/).filter(Boolean);
@@ -79,7 +51,7 @@
     });
     filtering = isFiltering;
     const count = cards.filter(card => !card.hidden).length;
-    status.textContent = count + (count === 1 ? ' project found.' : ' projects found.');
+    status.textContent = count + (count === 1 ? ' work category found.' : ' work categories found.');
     empty.hidden = count !== 0;
   }
   function reset() { category = 'all'; search.value = ''; applyFilter(); }

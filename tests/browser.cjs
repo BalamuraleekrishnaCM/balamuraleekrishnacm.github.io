@@ -44,61 +44,22 @@ const { AxeBuilder } = require('@axe-core/playwright');
     }
     const context = await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
     const page = await context.newPage();
-    const embedRequests = [];
-    // Exercise the actual frame navigation and CSP without loading third-party media.
-    await context.route('https://www.youtube-nocookie.com/embed/**', async route => {
-      embedRequests.push(route.request().url());
-      await route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><html><title>Test player</title><body>Player loaded</body></html>'});
-    });
     await page.goto('http://127.0.0.1:8000/');
     const empty = page.locator('#project-no-results');
-    const repositories = page.locator('[data-repository-disclosure]');
-    const secondaryRepo = repositories.getByRole('heading', {name:'Grok Build'});
-    const summary = repositories.locator('summary');
-    if (await empty.isVisible() || (await empty.getAttribute('hidden')) === null ||
-        await page.locator('[data-filter="all"]').getAttribute('aria-pressed') !== 'true') problems.push(['initial empty state']);
-    if (await repositories.getAttribute('open') !== null || await secondaryRepo.isVisible() ||
-        !(await page.getByRole('heading',{name:'Mixed Reality Video Player'}).isVisible())) problems.push(['initial repository disclosure']);
-    await summary.press('Enter');
-    if (!(await secondaryRepo.isVisible()) || !/Show less/.test(await summary.innerText())) problems.push(['show more repositories']);
-    await summary.press('Space');
-    if (await secondaryRepo.isVisible() || !/Show more/.test(await summary.innerText())) problems.push(['show less repositories']);
-    if (await page.locator('iframe').count() || embedRequests.length) problems.push(['eager YouTube player']);
-    const videoButton = page.getByRole('button',{name:'Play Fruit Blade VR gameplay trailer (YouTube)'});
-    const previewSize = await videoButton.boundingBox();
-    await videoButton.press('Enter');
-    const player = page.locator('iframe.video-player');
-    await player.waitFor({state:'visible'});
-    const playerSize = await player.boundingBox();
-    if (await player.count() !== 1 || !previewSize || !playerSize ||
-        Math.abs(playerSize.width / playerSize.height - 16/9) > 0.03 ||
-        Math.abs(previewSize.height - playerSize.height) > 2 ||
-        await player.getAttribute('tabindex') !== '0' ||
-        await player.getAttribute('title') !== 'Fruit Blade VR gameplay trailer — YouTube player' ||
-        await player.getAttribute('referrerpolicy') !== 'strict-origin-when-cross-origin' ||
-        await player.getAttribute('src') !== 'https://www.youtube-nocookie.com/embed/izq3KflpO1A?autoplay=1') problems.push(['lite YouTube embed']);
-    try {
-      await page.frameLocator('iframe.video-player').getByText('Player loaded').waitFor({timeout:10000});
-      if (embedRequests.length !== 1) problems.push(['unexpected embed requests',embedRequests.length]);
-    } catch (error) { problems.push(['YouTube frame navigation or CSP',String(error)]); }
     const search = page.locator('#project-search');
-    // Regression checks retained from PR #5, adapted to the current site.
+    if (await empty.isVisible()) problems.push(['initial empty state']);
+    if (await page.locator('iframe, a[href*="youtube"], img[src*="ytimg"]').count()) problems.push(['external project media present']);
     await page.getByRole('link', {name:'Skip to content'}).press('Enter');
     if (!page.url().endsWith('#main')) problems.push(['keyboard skip link']);
     await search.fill('nonexistent-search-regression-12345');
-    if (!(await empty.isVisible()) || !/^0 projects found/.test(await page.locator('#filter-status').innerText())) problems.push(['zero result empty state']);
-    await search.fill('Grok Build');
-    if (await empty.isVisible() || !(await secondaryRepo.isVisible()) ||
-        !/^1 project found/.test(await page.locator('#filter-status').innerText())) problems.push(['collapsed repository search']);
+    if (!(await empty.isVisible())) problems.push(['zero result empty state']);
+    await search.fill('medical');
+    if (!(await page.locator('#medical-xr').isVisible()) || await page.locator('#game-production').isVisible()) problems.push(['work category search']);
     await page.locator('#clear-project-search').click();
-    if (await empty.isVisible() || await secondaryRepo.isVisible() || await repositories.getAttribute('open') !== null) problems.push(['clear search restores disclosure']);
-    await search.fill('EXARMS');
-    if (!(await page.locator('#exarms').isVisible()) || await page.locator('#farmville-2').isVisible()) problems.push(['project search']);
-    await search.fill('');
     await page.locator('[data-filter="medical"]').press('Enter');
-    if (await page.locator('#farmville-2').isVisible()) problems.push(['project category filter']);
+    if (await page.locator('#game-production').isVisible()) problems.push(['category filter']);
     await page.locator('[data-filter="all"]').click();
-    if (await empty.isVisible() || await secondaryRepo.isVisible()) problems.push(['All filter restores browsing state']);
+    if (!(await page.locator('#game-production').isVisible())) problems.push(['All filter']);
     const themeRoot = page.locator('html');
     for (const mode of ['dark','light','system']) {
       const button = page.locator('[data-theme-buttons] button[value="'+mode+'"]');
@@ -120,15 +81,7 @@ const { AxeBuilder } = require('@axe-core/playwright');
     const card = await page.request.get('http://127.0.0.1:8000/assets/contact.vcf');
     if (!card.ok() || !/^BEGIN:VCARD\s+VERSION:3\.0[\s\S]*?URL:https:\/\/balamuraleekrishna\.in\/\s+END:VCARD\s*$/.test(await card.text())) problems.push(['contact vCard format']);
     await page.goto('http://127.0.0.1:8000/case-studies.html');
-    for (const section of ['#carpevion', '#learning']) {
-      const disclosure = page.locator(section + ' .repository-disclosure');
-      const card = disclosure.locator('.online-card').first();
-      if (await card.isVisible()) problems.push(['case study secondary repository visible initially',section]);
-      await disclosure.locator('summary').press('Enter');
-      if (!(await card.isVisible())) problems.push(['case study secondary repository not revealed',section]);
-      await disclosure.locator('summary').press('Space');
-      if (await card.isVisible()) problems.push(['case study secondary repository not collapsed',section]);
-    }
+    if (!(await page.getByRole('heading',{name:'Professional contributions'}).isVisible())) problems.push(['contributions page']);
     await page.addInitScript(() => { window.print = () => document.documentElement.dataset.printInvoked = 'true'; });
     await page.goto('http://127.0.0.1:8000/cv.html');
     await page.locator('#print-cv').click();

@@ -2,30 +2,19 @@
 
 **Unity & XR developer | Medical XR | Real-time 3D | Technical coordination**
 
-[Live portfolio](https://balamuraleekrishna.in/) · [Public CV](https://balamuraleekrishna.in/cv.html) · [LinkedIn](https://www.linkedin.com/in/balamuraleekrishnacm/) · [Personal YouTube](https://www.youtube.com/@balamuraleekrishna_cm)
+[Live portfolio](https://balamuraleekrishna.in/) · [Public CV](https://balamuraleekrishna.in/cv.html) · [LinkedIn](https://www.linkedin.com/in/balamuraleekrishnacm/)
 
 This repository contains the source of my personal professional website, covering Unity and C# engineering, medical mixed reality, immersive training, education, technical art and game development.
 
-## Selected professional work
+## Professional contributions
 
-| Project | Focus |
-| --- | --- |
-| [EXARMS](https://balamuraleekrishna.in/#exarms) | Surgical mixed-reality visualisation; XR Horizon team contribution |
-| [FarmVille 2](https://balamuraleekrishna.in/#farmville-2) | Technical art and asset optimisation |
-| [GSN Slots](https://balamuraleekrishna.in/#gsn-slots) | Technical art and game production support |
-| [3Vima VR Classroom](https://balamuraleekrishna.in/#3vima) | Multiplayer immersive education |
-
-[More professional projects](https://balamuraleekrishna.in/#projects) · [Project demonstrations](https://balamuraleekrishna.in/#demos)
-
-## Independent development
-
-My independent projects include software, XR tools, apps, games and experiments. Explore the [public project catalogue](https://balamuraleekrishna.in/#products) or the [project website](https://carpevion.in/). Employer projects are credited separately.
+Medical XR, industrial simulation, immersive education, games, technical art and software engineering. Work is credited to the respective teams and organisations. Project identities, product details and media are intentionally omitted. Independent development is described only by category.
 
 ## Website structure
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Portfolio, project catalogue, media and professional profiles |
+| `index.html` | Portfolio, generalized contributions and professional profiles |
 | `cv.html` | Public professional resume |
 | `style.css` | Responsive design system, light and dark appearance |
 | `portfolio.js` | Client-side project filtering |
@@ -43,7 +32,7 @@ cd balamuraleekrishnacm.github.io
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/`. External media require an internet connection.
+Open `http://localhost:8000/`. 
 
 ## Publishing and maintenance
 
@@ -55,7 +44,7 @@ Professional projects and third-party media belong to their respective organisat
 
 - [Contact QR code](https://balamuraleekrishna.in/assets/contact-qr.svg) links to the public contact page; it contains no private contact data.
 - [RSS feed](https://balamuraleekrishna.in/rss.xml) lists the existing technical writing and learning resources. Update it when publishing new articles.
-- [Malayalam overview](https://balamuraleekrishna.in/ml/) provides localized professional overview, recruiter and contact pages. Full CV, articles and case studies remain in English.
+- [Malayalam overview](https://balamuraleekrishna.in/ml/) provides localized professional overview, recruiter and contact pages. Full CV, articles and contributions remain in English.
 - The PWA uses a manifest, local icons and an allowlisted service worker. Offline access requires a successful first online visit. Family and memories pages are not cached. Increment the cache version when changing offline assets; never include confidential data. Installation support varies by browser.
 
 ## Management links
